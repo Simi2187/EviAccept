@@ -41,6 +41,10 @@ Run results are not included. The scripts below regenerate them.
 | `connecticut_ozone/` | replay of Connecticut's 2023 wildfire exclusion request |
 | `lean/` | Lean 4 formalisation of selected applicability lemmas (`lean ContractLemmas.lean`, Lean 4.34.1, core library only) |
 
+In `data/manifests/`, `split_frozen_copy.json` is the reference copy that the scripts compare against to confirm the
+frozen split has not been altered, and `data/manifests/soybean/split_dev_noMI.json` is the development-split variant
+used by the pilot scripts.
+
 ## Setup
 
 ```
