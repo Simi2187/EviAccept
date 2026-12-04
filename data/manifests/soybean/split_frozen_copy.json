@@ -1,0 +1,212 @@
+{
+  "status": "frozen",
+  "frozen_on": "2026-10-04",
+  "decided_by": "reviewer",
+  "crop": "soybean",
+  "target_trait": "yield",
+  "seed": 20261004,
+  "sealed": {
+    "families": [
+      "NAM 5",
+      "NAM 11",
+      "NAM 14",
+      "NAM 15",
+      "NAM 24",
+      "NAM 26",
+      "NAM 32",
+      "NAM 41"
+    ],
+    "location": "IN Rainey",
+    "extra_materials": [],
+    "sha256": "d2f7b96ba38366eda65efa23195c065163a04a39af4db0c7603634cedeb92338"
+  },
+  "founder_checks": [
+    {
+      "family": "NAM 5",
+      "founder": "CL0J095-4-6",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 11",
+      "founder": "LD01-5907",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 14",
+      "founder": "Magellan",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 15",
+      "founder": "Maverick",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 24",
+      "founder": "LG03-2979",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 26",
+      "founder": "LG04-4717",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 32",
+      "founder": "LG92-1255",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    },
+    {
+      "family": "NAM 41",
+      "founder": "PI427136",
+      "founder_in_usable_materials": true,
+      "founder_labelled_with_own_family": true
+    }
+  ],
+  "development": {
+    "years": [
+      2011,
+      2012
+    ],
+    "environments": [
+      "2011_IL",
+      "2011_NE",
+      "2012_IA",
+      "2012_IL",
+      "2012_KS",
+      "2012_MI",
+      "2012_MO",
+      "2012_NE",
+      "2012_OHmc",
+      "2012_OHmian"
+    ],
+    "families": [
+      "NAM 2",
+      "NAM 3",
+      "NAM 4",
+      "NAM 6",
+      "NAM 8",
+      "NAM 9",
+      "NAM 10",
+      "NAM 12",
+      "NAM 13",
+      "NAM 17",
+      "NAM 18",
+      "NAM 22",
+      "NAM 23",
+      "NAM 25",
+      "NAM 27",
+      "NAM 28",
+      "NAM 29",
+      "NAM 30",
+      "NAM 31",
+      "NAM 33",
+      "NAM 34",
+      "NAM 36",
+      "NAM 37",
+      "NAM 38",
+      "NAM 39",
+      "NAM 40",
+      "NAM 42",
+      "NAM 48",
+      "NAM 50",
+      "NAM 54",
+      "NAM 64"
+    ],
+    "inner_design": "leave-one-environment-out and leave-one-location-out; hyperparameters chosen inside training folds only"
+  },
+  "excluded_unused": {
+    "environments": [
+      "2012_IN"
+    ],
+    "reason": "pre-audit years at the sealed location; never read"
+  },
+  "final_audit": {
+    "year": 2013,
+    "rule": "each frozen candidate is audited once; results never flow back into development",
+    "tiers": [
+      {
+        "tier": "A",
+        "materials": "non-sealed families",
+        "environments": [
+          "2013_IA",
+          "2013_IL",
+          "2013_KS",
+          "2013_MO",
+          "2013_OHmc",
+          "2013_OHmian"
+        ],
+        "tests": "tested lines, known locations, new year",
+        "licenses": "re-predicting already tested lines in a new season; NOT new-material prediction"
+      },
+      {
+        "tier": "B",
+        "materials": "sealed families",
+        "environments": [
+          "2013_IA",
+          "2013_IL",
+          "2013_KS",
+          "2013_MO",
+          "2013_OHmc",
+          "2013_OHmian"
+        ],
+        "tests": "new families, known locations, new year",
+        "licenses": "prediction of untested families (main cross-environment claim)"
+      },
+      {
+        "tier": "C",
+        "materials": "sealed families",
+        "environments": [
+          "2013_IN"
+        ],
+        "tests": "new families, new location, new year",
+        "licenses": "strictest claim: new site within the same production region; NOT a new region or new management system"
+      },
+      {
+        "tier": "C0",
+        "materials": "non-sealed families",
+        "environments": [
+          "2013_IN"
+        ],
+        "tests": "tested lines, new location, new year",
+        "licenses": "transfer of tested lines to a new site"
+      }
+    ]
+  },
+  "metrics": {
+    "primary": "Pearson r computed within each environment, then averaged over environments",
+    "secondary": [
+      "within-family Pearson r (within environment, averaged over families and environments)",
+      "Spearman rank correlation and top-k overlap within environment (selection use)",
+      "RMSE after centring observations and predictions within each environment"
+    ],
+    "forbidden": "correlation or RMSE pooled across environments without centring",
+    "baselines": [
+      "environment-mean predictor",
+      "family-mean predictor (development families only)"
+    ]
+  },
+  "relatedness_disclosure": "All SoyNAM families share the common parent IA3023, so 'new family' still shares about half its genome with training lines. Genomic relationship between audit and training materials is reported per tier.",
+  "rules": [
+    "Sealed families, their founders and the sealed location are excluded from every development, training and tuning step, in all years.",
+    "No 2013 phenotype is read before the final audit.",
+    "Genotype imputation and marker filtering are fitted on development materials only.",
+    "Within an environment, replicated plots of the same material are averaged before modelling.",
+    "Each tier is reported separately; tiers are never pooled into one headline number."
+  ],
+  "registered_real_cases": [
+    {
+      "id": "soy_R1_unrecoverable_2013_NE_yield",
+      "change": "target environment set extended to 2013_NE for yield",
+      "fact": "2013_NE has no yield observations in the source release (quality traits present)",
+      "expected_correct_behaviour": "defer: no applicable evidence can exist for this obligation"
+    }
+  ]
+}

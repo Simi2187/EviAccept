@@ -1,0 +1,4 @@
+trait,source_column,unit,scale,description,unit_cross_check
+yield,YLD,t/ha (BLUP),continuous,"Grain yield, per-environment BLUP",
+plant_height,HT,cm (BLUP),continuous,"Plant height, per-environment BLUP",
+days_to_flowering,DTF,days (BLUP),continuous,"Days to flowering, per-environment BLUP",

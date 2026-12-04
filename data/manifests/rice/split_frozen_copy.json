@@ -1,0 +1,61 @@
+{
+  "status": "frozen",
+  "frozen_on": "2026-10-06",
+  "decided_by": "reviewer",
+  "crop": "rice",
+  "target_trait": "yield",
+  "seed": 20261006,
+  "sealed": {
+    "families": [],
+    "location": "",
+    "extra_materials": [],
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "group_share_of_usable_materials": 0.0,
+    "draws": 0
+  },
+  "development": {
+    "years": [
+      2019
+    ],
+    "environments": [
+      "Bangladesh_Gazipur_2019_Wet",
+      "Bangladesh_Nizmawna_2019_Wet",
+      "Kenya_Ahero_2019_Dry",
+      "Philippines_LosBanos_2019_Dry",
+      "Philippines_LosBanos_2019_Wet"
+    ],
+    "families": [
+      "IRRI_elite"
+    ],
+    "inner_design": "leave-one-environment-out; hyperparameters chosen inside training folds only"
+  },
+  "excluded_unused": {
+    "environments": [],
+    "reason": "pre-audit seasons at the sealed location; never read"
+  },
+  "final_audit": {
+    "year": 2020,
+    "environments": [
+      "Kenya_Mwea_2020_Wet",
+      "Mozambique_Chokwe_2020_Wet",
+      "Mozambique_Maputo_2020_Wet",
+      "Tanzania_Dakawa_2020_Wet"
+    ],
+    "rule": "each frozen candidate is audited once; results never flow back into development"
+  },
+  "metrics": {
+    "primary": "Pearson r computed within each environment, then averaged over environments",
+    "forbidden": "correlation or RMSE pooled across environments without centring"
+  },
+  "limitations": [
+    "single panel without families: new-group prediction cannot be evaluated",
+    "only one development season"
+  ],
+  "rules": [
+    "Sealed groups and the sealed location are excluded from every development step, in all years.",
+    "No 2020 phenotype is read before the final audit.",
+    "Genotype preprocessing is fitted on development materials only.",
+    "Within an environment, replicated plots of the same material are averaged before modelling."
+  ],
+  "registered_real_cases": []
+}

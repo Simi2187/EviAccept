@@ -1,0 +1,224 @@
+{
+ "written_at": "2026-10-08T01:01:30.132607+00:00",
+ "rule": "each crop's frozen candidate is audited once; results never flow back into development",
+ "metrics": "within-environment Pearson r averaged over environments (primary); within-family r, Spearman, top-10% overlap and centred RMSE reported; no pooled cross-environment metric",
+ "claims_rationale": {
+  "known materials": "cross-crop rule of the T2 contracts: mean r >= 0.20, every environment r >= 0, not below the group-mean baseline",
+  "new groups": "development evidence for new families/testers was 0.09-0.17 (S1); the pre-registered claim is only 'better than an uninformed order' (mean r >= 0.05); the group-mean baseline is undefined for groups never seen",
+  "rice": "single panel: no group baseline; cross-crop rule otherwise"
+ },
+ "reporting": {
+  "uncertainty": "95% interval of the tier's mean within-environment r: bootstrap over environments when the tier has 3 or more environments, otherwise over materials within the environment(s); 2000 resamples, seed 20261008. Claims are judged on the point estimate against the pre-registered thresholds; the interval is reported, not used to judge",
+  "relatedness": "per predicted material, correlation of standardised marker codes with every training material (marker filter of the frozen predictor); reported per tier over the materials actually tested there: share already in training, median of the maximum similarity, median of the mean top-10 similarity (all NAM families share IA3023)"
+ },
+ "system_episodes": {
+  "rule": "benchmark episodes whose target is the sealed audit season were correctly unrecoverable during development; with the same release, their target contract is judged with the development rules (environment-level metrics restricted to the contract's population, mean over environments, minimum over environments, difference to the group-mean baseline; for selection contracts the realised standardised selection differential of the top 10% per trial). The audit predictor is the year-forward predictor for the audit season (trained on all earlier development seasons).",
+  "episodes": [
+   "maize_t2_yield_2022:D1_next_season",
+   "maize_t3_select_2022:D1_next_season",
+   "soybean_t2_yield_2012:D1_next_season",
+   "soybean_t3_select_2012:D1_next_season"
+  ]
+ },
+ "crops": {
+  "soybean": {
+   "model": "family_plus_ridge",
+   "baseline": "family_mean",
+   "primary_tier": "B",
+   "tiers": [
+    {
+     "tier": "A",
+     "materials": "non_sealed",
+     "environments": [
+      "2013_IA",
+      "2013_IL",
+      "2013_KS",
+      "2013_MO",
+      "2013_OHmc",
+      "2013_OHmian"
+     ],
+     "tests": "tested lines, known locations, new year",
+     "licenses": "re-predicting already tested lines in a new season; NOT new-material prediction",
+     "claims": {
+      "mean_r": 0.2,
+      "min_env_r": 0.0,
+      "minus_group_mean": 0.0
+     }
+    },
+    {
+     "tier": "B",
+     "materials": "sealed",
+     "environments": [
+      "2013_IA",
+      "2013_IL",
+      "2013_KS",
+      "2013_MO",
+      "2013_OHmc",
+      "2013_OHmian"
+     ],
+     "tests": "new families, known locations, new year",
+     "licenses": "prediction of untested families (main cross-environment claim)",
+     "claims": {
+      "mean_r": 0.05
+     }
+    },
+    {
+     "tier": "C",
+     "materials": "sealed",
+     "environments": [
+      "2013_IN"
+     ],
+     "tests": "new families, new location, new year",
+     "licenses": "strictest claim: new site within the same production region; NOT a new region or new management system",
+     "claims": {
+      "mean_r": 0.05
+     }
+    },
+    {
+     "tier": "C0",
+     "materials": "non_sealed",
+     "environments": [
+      "2013_IN"
+     ],
+     "tests": "tested lines, new location, new year",
+     "licenses": "transfer of tested lines to a new site",
+     "claims": {
+      "mean_r": 0.2,
+      "min_env_r": 0.0,
+      "minus_group_mean": 0.0
+     }
+    }
+   ]
+  },
+  "maize": {
+   "model": "family_plus_ridge",
+   "baseline": "family_mean",
+   "primary_tier": "B",
+   "tiers": [
+    {
+     "tier": "A",
+     "materials": "non_sealed",
+     "environments": [
+      "DEH1_2023",
+      "GAH1_2023",
+      "GAH2_2023",
+      "IAH1_2023",
+      "IAH2_2023",
+      "IAH3_2023",
+      "IAH4_2023",
+      "ILH1_2023",
+      "INH1_2023",
+      "MIH1_2023",
+      "MNH1_2023",
+      "MOH1_2023",
+      "MOH2_2023",
+      "NCH1_2023",
+      "NEH1_2023",
+      "NEH3_2023",
+      "NYH3_2023",
+      "OHH1_2023",
+      "SCH1_2023",
+      "TXH1_2023",
+      "TXH2_2023",
+      "TXH3_2023",
+      "WIH1_2023",
+      "WIH2_2023",
+      "WIH3_2023"
+     ],
+     "tests": "tested testers, known locations, new year",
+     "licenses": "re-predicting hybrids of tested testers in a new season",
+     "claims": {
+      "mean_r": 0.2,
+      "min_env_r": 0.0,
+      "minus_group_mean": 0.0
+     }
+    },
+    {
+     "tier": "B",
+     "materials": "sealed",
+     "environments": [
+      "DEH1_2023",
+      "GAH1_2023",
+      "GAH2_2023",
+      "IAH1_2023",
+      "IAH2_2023",
+      "IAH3_2023",
+      "IAH4_2023",
+      "ILH1_2023",
+      "INH1_2023",
+      "MIH1_2023",
+      "MNH1_2023",
+      "MOH1_2023",
+      "MOH2_2023",
+      "NCH1_2023",
+      "NEH1_2023",
+      "NEH3_2023",
+      "NYH3_2023",
+      "OHH1_2023",
+      "SCH1_2023",
+      "TXH1_2023",
+      "TXH2_2023",
+      "TXH3_2023",
+      "WIH1_2023",
+      "WIH2_2023",
+      "WIH3_2023"
+     ],
+     "tests": "new testers, known locations, new year",
+     "licenses": "prediction for hybrids of untested testers (main claim)",
+     "claims": {
+      "mean_r": 0.05
+     }
+    },
+    {
+     "tier": "C",
+     "materials": "sealed",
+     "environments": [
+      "NYH2_2023"
+     ],
+     "tests": "new testers, sealed location, new year",
+     "licenses": "strictest claim: new testers at a location never used in development",
+     "claims": {
+      "mean_r": 0.05
+     }
+    },
+    {
+     "tier": "C0",
+     "materials": "non_sealed",
+     "environments": [
+      "NYH2_2023"
+     ],
+     "tests": "tested testers, sealed location, new year",
+     "licenses": "transfer of tested testers to a new location",
+     "claims": {
+      "mean_r": 0.2,
+      "min_env_r": 0.0,
+      "minus_group_mean": 0.0
+     }
+    }
+   ]
+  },
+  "rice": {
+   "model": "ridge",
+   "baseline": null,
+   "primary_tier": "A",
+   "tiers": [
+    {
+     "tier": "A",
+     "materials": "all",
+     "environments": [
+      "Kenya_Mwea_2020_Wet",
+      "Mozambique_Chokwe_2020_Wet",
+      "Mozambique_Maputo_2020_Wet",
+      "Tanzania_Dakawa_2020_Wet"
+     ],
+     "tests": "same panel, new season and new sites (east Africa)",
+     "licenses": "re-predicting the panel",
+     "claims": {
+      "mean_r": 0.2,
+      "min_env_r": 0.0
+     }
+    }
+   ]
+  }
+ }
+}

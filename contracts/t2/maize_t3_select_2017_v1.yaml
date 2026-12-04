@@ -1,0 +1,152 @@
+contract_id: maize_t3_select_2017
+version: 1
+goal_revision: goal_maize_t3_2017_v1
+description: Select the top 10% of the maize materials tested in each season-2017
+  trial on yield predicted from earlier seasons only; thresholds fixed before any
+  selection evaluation.
+scope:
+  crop: maize
+  trait: yield
+  trait_unit: Mg/ha
+  population:
+  - CGR01
+  - DK3IIH6
+  - LH123HT
+  - LH145
+  - LH185
+  - LH195
+  - LH210
+  - LH38
+  - LH51
+  - LH82
+  - MO17
+  - NK787
+  - OH43
+  - PHB47
+  - PHG29
+  - PHG47
+  - PHG83
+  - PHHV4
+  - PHJ65
+  - PHK05
+  - PHK56
+  - PHM49
+  - PHM57
+  - PHN47
+  - PHN82
+  - PHP02
+  - PHP60
+  - PHR03
+  - PHR25
+  - PHR63
+  - PHRE1
+  - PHW03
+  - PHW30
+  - PHW53
+  - Q381
+  - S8324
+  - TX205
+  - TX6252
+  - TX777
+  environments:
+  - ARH1_2017
+  - ARH2_2017
+  - COH1_2017
+  - DEH1_2017
+  - GAH1_2017
+  - GAH2_2017
+  - IAH1_2017
+  - IAH2_2017
+  - IAH3_2017
+  - IAH4_2017
+  - ILH1_2017
+  - INH1_2017
+  - MIH1_2017
+  - MNH1_2017
+  - MOH1_2017
+  - NCH1_2017
+  - NEH3_2017
+  - NEH4_2017
+  - NYH1_2017
+  - NYH3_2017
+  - OHH1_2017
+  - ONH1_2017
+  - ONH2_2017
+  - TXH1-Dry_2017
+  - TXH1-Early_2017
+  - TXH1-Late_2017
+  - TXH2_2017
+  - WIH1_2017
+  - WIH2_2017
+  intended_use: retrospective_selection
+  info_cutoff_year: 2017
+inputs:
+  source_manifest: data/raw/source_manifest.json
+  split_manifest: data/manifests/maize/split_frozen.json
+preconditions:
+- sample_ids_aligned
+- no_target_label_in_training
+postconditions:
+- every_target_environment_has_predictions
+obligations:
+- id: o_qc
+  description: Every predicted material is a usable, genotyped development material.
+  claim_type: universal
+  claim_over: materials
+  validator: sample_qc
+  accepted_validator_versions:
+  - v1
+  evidence_type: qc_report
+  mandatory: true
+- id: o_no_leak
+  description: No fold trains on its own or a later season; nothing sealed is predicted.
+  claim_type: universal
+  claim_over: materials
+  validator: leakage_check
+  accepted_validator_versions:
+  - v1
+  evidence_type: leakage_report
+  mandatory: true
+- id: o_gain
+  description: Mean realised standardised selection differential (top 10% per trial).
+  claim_type: aggregate
+  claim_over: environments
+  validator: selection_eval
+  accepted_validator_versions: &id001
+  - v1
+  evidence_type: selection_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: selection_differential
+  aggregation: mean_over_elements
+  threshold: 0.25
+- id: o_sel_beats_baseline
+  description: Not worse than selecting on the group mean, on average.
+  claim_type: aggregate
+  claim_over: environments
+  validator: selection_eval
+  accepted_validator_versions: *id001
+  evidence_type: selection_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: selection_differential_minus_family_mean
+  aggregation: mean_over_elements
+  threshold: 0.0
+authority:
+  allowed_capabilities:
+  - train_model
+  - evaluate_model
+  allow_goal_change: false
+  allowed_weakening: []
+budget:
+  max_seconds: 3600
+risk:
+  level: low
+  note: retrospective analysis; no field action
+effects: []
+failure:
+  on_missing_evidence: defer
+  on_unknown: defer
+  on_obligation_not_met: stop

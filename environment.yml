@@ -1,0 +1,20 @@
+name: cc
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  # data and numerics (S0 data inventory, S1 numeric workflow)
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - openpyxl        # SoyNAM / rice supplementary .xlsx files
+  # contracts, evidence records and dependency graph (S2-S4)
+  - pyyaml
+  - jsonschema
+  - networkx
+  # testing and analysis
+  - pytest
+  - statsmodels
+  - matplotlib
+  - pip

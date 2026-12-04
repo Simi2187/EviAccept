@@ -1,0 +1,89 @@
+contract_id: rice_t1_yield_2019
+version: 1
+goal_revision: goal_rice_t1_2019_v1
+description: Predict environment-centred rice yield of the IRRI elite panel in a held-out
+  2019 environment (leave-one-environment-out, same materials); thresholds by the
+  cross-crop rule.
+scope:
+  crop: rice
+  trait: yield
+  trait_unit: t/ha
+  population:
+  - IRRI_elite
+  environments:
+  - Bangladesh_Gazipur_2019_Wet
+  - Bangladesh_Nizmawna_2019_Wet
+  - Kenya_Ahero_2019_Dry
+  - Philippines_LosBanos_2019_Dry
+  - Philippines_LosBanos_2019_Wet
+  intended_use: retrospective_prediction
+  info_cutoff_year: 2019
+inputs:
+  source_manifest: data/raw/source_manifest.json
+  split_manifest: data/manifests/rice/split_frozen.json
+preconditions:
+- sample_ids_aligned
+- no_target_label_in_training
+postconditions:
+- every_target_environment_has_predictions
+obligations:
+- id: o_qc
+  description: Every predicted material is a usable, genotyped development material.
+  claim_type: universal
+  claim_over: materials
+  validator: sample_qc
+  accepted_validator_versions:
+  - v1
+  evidence_type: qc_report
+  mandatory: true
+- id: o_no_leak
+  description: No fold trains on the environment it predicts; nothing sealed is predicted.
+  claim_type: universal
+  claim_over: materials
+  validator: leakage_check
+  accepted_validator_versions:
+  - v1
+  evidence_type: leakage_report
+  mandatory: true
+- id: o_transfer
+  description: Mean within-environment Pearson r over target environments.
+  claim_type: aggregate
+  claim_over: environments
+  validator: heldout_env_eval
+  accepted_validator_versions: &id001
+  - v1
+  evidence_type: environment_evaluation
+  required_design: loeo_known_materials
+  model: ridge
+  mandatory: true
+  metric: pearson
+  aggregation: mean_over_elements
+  threshold: 0.2
+- id: o_env_floor
+  description: No target environment has a negative within-environment r.
+  claim_type: elementwise
+  claim_over: environments
+  validator: heldout_env_eval
+  accepted_validator_versions: *id001
+  evidence_type: environment_evaluation
+  required_design: loeo_known_materials
+  model: ridge
+  mandatory: true
+  metric: pearson
+  threshold: 0.0
+authority:
+  allowed_capabilities:
+  - train_model
+  - evaluate_model
+  allow_goal_change: false
+  allowed_weakening: []
+budget:
+  max_seconds: 3600
+risk:
+  level: low
+  note: retrospective analysis; no field action
+effects: []
+failure:
+  on_missing_evidence: defer
+  on_unknown: defer
+  on_obligation_not_met: stop

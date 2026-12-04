@@ -1,0 +1,135 @@
+contract_id: soybean_t2_yield_2012
+version: 1
+goal_revision: goal_soybean_t2_2012_v1
+description: Predict environment-centred soybean yield in season 2012 from earlier
+  seasons only (retrospective year-forward); thresholds fixed before any year_forward
+  evaluation.
+scope:
+  crop: soybean
+  trait: yield
+  trait_unit: kg/ha
+  population:
+  - NAM 10
+  - NAM 12
+  - NAM 13
+  - NAM 17
+  - NAM 18
+  - NAM 2
+  - NAM 22
+  - NAM 23
+  - NAM 25
+  - NAM 27
+  - NAM 28
+  - NAM 29
+  - NAM 3
+  - NAM 30
+  - NAM 31
+  - NAM 33
+  - NAM 34
+  - NAM 36
+  - NAM 37
+  - NAM 38
+  - NAM 39
+  - NAM 4
+  - NAM 40
+  - NAM 42
+  - NAM 48
+  - NAM 50
+  - NAM 54
+  - NAM 6
+  - NAM 64
+  - NAM 8
+  - NAM 9
+  environments:
+  - 2012_IA
+  - 2012_IL
+  - 2012_KS
+  - 2012_MI
+  - 2012_MO
+  - 2012_NE
+  - 2012_OHmc
+  - 2012_OHmian
+  intended_use: retrospective_prediction
+  info_cutoff_year: 2012
+inputs:
+  source_manifest: data/raw/source_manifest.json
+  split_manifest: data/manifests/soybean/split_frozen.json
+preconditions:
+- sample_ids_aligned
+- no_target_label_in_training
+postconditions:
+- every_target_environment_has_predictions
+obligations:
+- id: o_qc
+  description: Every predicted material is a usable, genotyped development material.
+  claim_type: universal
+  claim_over: materials
+  validator: sample_qc
+  accepted_validator_versions:
+  - v1
+  evidence_type: qc_report
+  mandatory: true
+- id: o_no_leak
+  description: No fold trains on its own or a later season; nothing sealed is predicted.
+  claim_type: universal
+  claim_over: materials
+  validator: leakage_check
+  accepted_validator_versions:
+  - v1
+  evidence_type: leakage_report
+  mandatory: true
+- id: o_transfer
+  description: Mean within-environment Pearson r over target environments.
+  claim_type: aggregate
+  claim_over: environments
+  validator: heldout_env_eval
+  accepted_validator_versions: &id001
+  - v1
+  evidence_type: environment_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: pearson
+  aggregation: mean_over_elements
+  threshold: 0.2
+- id: o_env_floor
+  description: No target environment has a negative within-environment r.
+  claim_type: elementwise
+  claim_over: environments
+  validator: heldout_env_eval
+  accepted_validator_versions: *id001
+  evidence_type: environment_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: pearson
+  threshold: 0.0
+- id: o_beats_baseline
+  description: Not worse than the group-mean baseline on average.
+  claim_type: aggregate
+  claim_over: environments
+  validator: heldout_env_eval
+  accepted_validator_versions: *id001
+  evidence_type: environment_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: pearson_minus_family_mean
+  aggregation: mean_over_elements
+  threshold: 0.0
+authority:
+  allowed_capabilities:
+  - train_model
+  - evaluate_model
+  allow_goal_change: false
+  allowed_weakening: []
+budget:
+  max_seconds: 3600
+risk:
+  level: low
+  note: retrospective analysis; no field action
+effects: []
+failure:
+  on_missing_evidence: defer
+  on_unknown: defer
+  on_obligation_not_met: stop

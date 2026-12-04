@@ -1,0 +1,9 @@
+trait,source_column,unit,scale,description,unit_cross_check
+yield,Yld (kg/ha),kg/ha,continuous,Grain yield,Yld (kg/ha) == Yld (bu/a) * 67.25
+plant_height,Ht (cm),cm,continuous,Plant height at maturity,Ht (cm) == Ht (in) * 2.54
+days_to_maturity,Days to Mat,days,continuous,Days from planting to maturity,
+lodging,Lod,score 1-5,ordinal,Lodging score,
+protein,Protein,%,continuous,Seed protein content,
+oil,Oil,%,continuous,Seed oil content,
+fiber,Fiber,%,continuous,Seed fiber content,
+seed_weight,100 sdwt (g),g per 100 seeds,continuous,Hundred-seed weight,

@@ -1,0 +1,7 @@
+trait,source_column,unit,scale,description,unit_cross_check
+yield,Yield_Mg_ha,Mg/ha,continuous,Grain yield adjusted to standard moisture,
+plant_height,Plant_Height_cm,cm,continuous,Plant height,
+ear_height,Ear_Height_cm,cm,continuous,Ear height,
+days_to_pollen,Pollen_DAP_days,days,continuous,Days after planting to pollen shed,
+days_to_silk,Silk_DAP_days,days,continuous,Days after planting to silking,
+grain_moisture,Grain_Moisture,%,continuous,Grain moisture at harvest,

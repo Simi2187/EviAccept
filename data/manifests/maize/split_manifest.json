@@ -1,0 +1,1142 @@
+{
+  "status": "draft_requires_confirmation",
+  "target_trait": "yield",
+  "min_materials_per_env": 50,
+  "usable_environments": [
+    "DEH1_2014",
+    "GAH1_2014",
+    "IAH1a_2014",
+    "IAH1b_2014",
+    "IAH1c_2014",
+    "IAH2_2014",
+    "IAH3_2014",
+    "IAH4_2014",
+    "ILH1_2014",
+    "INH1_2014",
+    "MNH1_2014",
+    "MOH1_2014",
+    "MOH2_2014",
+    "NCH1_2014",
+    "NEH1_2014",
+    "NEH2_2014",
+    "NEH3_2014",
+    "NYH1_2014",
+    "NYH2_2014",
+    "ONH1_2014",
+    "ONH2_2014",
+    "TXH1_2014",
+    "TXH2_2014",
+    "WIH1_2014",
+    "DEH1_2015",
+    "GAH1_2015",
+    "IAH1_2015",
+    "IAH3_2015",
+    "IAH4_2015",
+    "ILH1_2015",
+    "INH1_2015",
+    "KSH1_2015",
+    "MNH1_2015",
+    "MOH1_2015",
+    "MOH2_2015",
+    "NCH1_2015",
+    "NEH1_2015",
+    "NEH2_2015",
+    "NEH3_2015",
+    "NEH4_2015",
+    "NYH1_2015",
+    "NYH2_2015",
+    "NYH3_2015",
+    "OHH1_2015",
+    "ONH1_2015",
+    "ONH2_2015",
+    "SDH1_2015",
+    "TXH1_2015",
+    "TXH2_2015",
+    "WIH1_2015",
+    "WIH2_2015",
+    "ARH1_2016",
+    "ARH2_2016",
+    "DEH1_2016",
+    "GAH1_2016",
+    "GAH2_2016",
+    "IAH1_2016",
+    "IAH2_2016",
+    "IAH3_2016",
+    "IAH4_2016",
+    "ILH1_2016",
+    "INH1_2016",
+    "KSH1_2016",
+    "MIH1_2016",
+    "MNH1_2016",
+    "MOH1_2016",
+    "NCH1_2016",
+    "NEH1_2016",
+    "NEH4_2016",
+    "NYH1_2016",
+    "NYH2_2016",
+    "OHH1_2016",
+    "ONH1_2016",
+    "ONH2_2016",
+    "TXH1_2016",
+    "TXH2_2016",
+    "WIH1_2016",
+    "WIH2_2016",
+    "ARH1_2017",
+    "ARH2_2017",
+    "COH1_2017",
+    "DEH1_2017",
+    "GAH1_2017",
+    "GAH2_2017",
+    "IAH1_2017",
+    "IAH2_2017",
+    "IAH3_2017",
+    "IAH4_2017",
+    "ILH1_2017",
+    "INH1_2017",
+    "MIH1_2017",
+    "MNH1_2017",
+    "MOH1_2017",
+    "NCH1_2017",
+    "NEH3_2017",
+    "NEH4_2017",
+    "NYH1_2017",
+    "NYH2_2017",
+    "NYH3_2017",
+    "OHH1_2017",
+    "ONH1_2017",
+    "ONH2_2017",
+    "TXH1-Dry_2017",
+    "TXH1-Early_2017",
+    "TXH1-Late_2017",
+    "TXH2_2017",
+    "WIH1_2017",
+    "WIH2_2017",
+    "ARH1_2018",
+    "ARH2_2018",
+    "DEH1_2018",
+    "GAH1_2018",
+    "GAH2_2018",
+    "IAH1_2018",
+    "IAH2_2018",
+    "IAH3_2018",
+    "IAH4_2018",
+    "ILH1_2018",
+    "INH1_2018",
+    "KSH1_2018",
+    "MIH1_2018",
+    "MNH1_2018",
+    "MOH1_1_2018",
+    "MOH1_2_2018",
+    "NCH1_2018",
+    "NEH2_2018",
+    "NYH1_2018",
+    "NYH2_2018",
+    "NYH3_2018",
+    "OHH1_2018",
+    "SCH1_2018",
+    "TXH1-Dry_2018",
+    "TXH1-Early_2018",
+    "TXH1-Late_2018",
+    "TXH2_2018",
+    "WIH1_2018",
+    "WIH2_2018",
+    "DEH1_2019",
+    "GAH1_2019",
+    "GAH2_2019",
+    "GEH1_2019",
+    "IAH1_2019",
+    "IAH2_2019",
+    "IAH3_2019",
+    "IAH4_2019",
+    "ILH1_2019",
+    "INH1_2019",
+    "MIH1_2019",
+    "MNH1_2019",
+    "MOH1_2019",
+    "NCH1_2019",
+    "NEH1_2019",
+    "NEH2_2019",
+    "NYH1_2019",
+    "NYH2_2019",
+    "NYH3_2019",
+    "OHH1_2019",
+    "ONH2_2019",
+    "SCH1_2019",
+    "TXH1_2019",
+    "TXH2_2019",
+    "TXH3_2019",
+    "TXH4_2019",
+    "WIH1_2019",
+    "WIH2_2019",
+    "DEH1_2020",
+    "GAH1_2020",
+    "GAH2_2020",
+    "GEH1_2020",
+    "IAH1_2020",
+    "INH1_2020",
+    "MIH1_2020",
+    "MNH1_2020",
+    "MOH1_1_2020",
+    "MOH1_2_2020",
+    "NCH1_2020",
+    "NEH1_2020",
+    "NEH2_2020",
+    "NEH3_2020",
+    "NYH2_2020",
+    "NYH3_2020",
+    "OHH1_2020",
+    "SCH1_2020",
+    "TXH1_2020",
+    "TXH2_2020",
+    "TXH3_2020",
+    "WIH1_2020",
+    "WIH2_2020",
+    "WIH3_2020",
+    "DEH1_2021",
+    "GAH1_2021",
+    "GAH2_2021",
+    "GEH1_2021",
+    "IAH1_2021",
+    "IAH2_2021",
+    "IAH3_2021",
+    "IAH4_2021",
+    "ILH1_2021",
+    "INH1_2021",
+    "MIH1_2021",
+    "MNH1_2021",
+    "NCH1_2021",
+    "NEH1_2021",
+    "NEH2_2021",
+    "NEH3_2021",
+    "NYH2_2021",
+    "NYH3_2021",
+    "SCH1_2021",
+    "TXH1_2021",
+    "TXH2_2021",
+    "TXH3_2021",
+    "WIH1_2021",
+    "WIH2_2021",
+    "WIH3_2021",
+    "DEH1_2022",
+    "GAH1_2022",
+    "GAH2_2022",
+    "GEH1_2022",
+    "IAH1_2022",
+    "IAH2_2022",
+    "IAH3_2022",
+    "IAH4_2022",
+    "ILH1_2022",
+    "INH1_2022",
+    "MIH1_2022",
+    "MNH1_2022",
+    "MOH2_2022",
+    "NCH1_2022",
+    "NEH1_2022",
+    "NEH2_2022",
+    "NEH3_2022",
+    "NYH2_2022",
+    "NYH3_2022",
+    "OHH1_2022",
+    "SCH1_2022",
+    "TXH1_2022",
+    "TXH2_2022",
+    "TXH3_2022",
+    "WIH1_2022",
+    "WIH2_2022",
+    "WIH3_2022",
+    "DEH1_2023",
+    "GAH1_2023",
+    "GAH2_2023",
+    "IAH1_2023",
+    "IAH2_2023",
+    "IAH3_2023",
+    "IAH4_2023",
+    "ILH1_2023",
+    "INH1_2023",
+    "MIH1_2023",
+    "MNH1_2023",
+    "MOH1_2023",
+    "MOH2_2023",
+    "NCH1_2023",
+    "NEH1_2023",
+    "NEH3_2023",
+    "NYH2_2023",
+    "NYH3_2023",
+    "OHH1_2023",
+    "SCH1_2023",
+    "TXH1_2023",
+    "TXH2_2023",
+    "TXH3_2023",
+    "WIH1_2023",
+    "WIH2_2023",
+    "WIH3_2023"
+  ],
+  "n_usable_environments": 267,
+  "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "feasible": true,
+  "designs": {
+    "new_material_known_env": {
+      "unit": "material grouped by group (family/population)"
+    },
+    "unseen_environment": {
+      "unit": "whole environment held out",
+      "folds": [
+        {
+          "held_out_env": "DEH1_2014"
+        },
+        {
+          "held_out_env": "GAH1_2014"
+        },
+        {
+          "held_out_env": "IAH1a_2014"
+        },
+        {
+          "held_out_env": "IAH1b_2014"
+        },
+        {
+          "held_out_env": "IAH1c_2014"
+        },
+        {
+          "held_out_env": "IAH2_2014"
+        },
+        {
+          "held_out_env": "IAH3_2014"
+        },
+        {
+          "held_out_env": "IAH4_2014"
+        },
+        {
+          "held_out_env": "ILH1_2014"
+        },
+        {
+          "held_out_env": "INH1_2014"
+        },
+        {
+          "held_out_env": "MNH1_2014"
+        },
+        {
+          "held_out_env": "MOH1_2014"
+        },
+        {
+          "held_out_env": "MOH2_2014"
+        },
+        {
+          "held_out_env": "NCH1_2014"
+        },
+        {
+          "held_out_env": "NEH1_2014"
+        },
+        {
+          "held_out_env": "NEH2_2014"
+        },
+        {
+          "held_out_env": "NEH3_2014"
+        },
+        {
+          "held_out_env": "NYH1_2014"
+        },
+        {
+          "held_out_env": "NYH2_2014"
+        },
+        {
+          "held_out_env": "ONH1_2014"
+        },
+        {
+          "held_out_env": "ONH2_2014"
+        },
+        {
+          "held_out_env": "TXH1_2014"
+        },
+        {
+          "held_out_env": "TXH2_2014"
+        },
+        {
+          "held_out_env": "WIH1_2014"
+        },
+        {
+          "held_out_env": "DEH1_2015"
+        },
+        {
+          "held_out_env": "GAH1_2015"
+        },
+        {
+          "held_out_env": "IAH1_2015"
+        },
+        {
+          "held_out_env": "IAH3_2015"
+        },
+        {
+          "held_out_env": "IAH4_2015"
+        },
+        {
+          "held_out_env": "ILH1_2015"
+        },
+        {
+          "held_out_env": "INH1_2015"
+        },
+        {
+          "held_out_env": "KSH1_2015"
+        },
+        {
+          "held_out_env": "MNH1_2015"
+        },
+        {
+          "held_out_env": "MOH1_2015"
+        },
+        {
+          "held_out_env": "MOH2_2015"
+        },
+        {
+          "held_out_env": "NCH1_2015"
+        },
+        {
+          "held_out_env": "NEH1_2015"
+        },
+        {
+          "held_out_env": "NEH2_2015"
+        },
+        {
+          "held_out_env": "NEH3_2015"
+        },
+        {
+          "held_out_env": "NEH4_2015"
+        },
+        {
+          "held_out_env": "NYH1_2015"
+        },
+        {
+          "held_out_env": "NYH2_2015"
+        },
+        {
+          "held_out_env": "NYH3_2015"
+        },
+        {
+          "held_out_env": "OHH1_2015"
+        },
+        {
+          "held_out_env": "ONH1_2015"
+        },
+        {
+          "held_out_env": "ONH2_2015"
+        },
+        {
+          "held_out_env": "SDH1_2015"
+        },
+        {
+          "held_out_env": "TXH1_2015"
+        },
+        {
+          "held_out_env": "TXH2_2015"
+        },
+        {
+          "held_out_env": "WIH1_2015"
+        },
+        {
+          "held_out_env": "WIH2_2015"
+        },
+        {
+          "held_out_env": "ARH1_2016"
+        },
+        {
+          "held_out_env": "ARH2_2016"
+        },
+        {
+          "held_out_env": "DEH1_2016"
+        },
+        {
+          "held_out_env": "GAH1_2016"
+        },
+        {
+          "held_out_env": "GAH2_2016"
+        },
+        {
+          "held_out_env": "IAH1_2016"
+        },
+        {
+          "held_out_env": "IAH2_2016"
+        },
+        {
+          "held_out_env": "IAH3_2016"
+        },
+        {
+          "held_out_env": "IAH4_2016"
+        },
+        {
+          "held_out_env": "ILH1_2016"
+        },
+        {
+          "held_out_env": "INH1_2016"
+        },
+        {
+          "held_out_env": "KSH1_2016"
+        },
+        {
+          "held_out_env": "MIH1_2016"
+        },
+        {
+          "held_out_env": "MNH1_2016"
+        },
+        {
+          "held_out_env": "MOH1_2016"
+        },
+        {
+          "held_out_env": "NCH1_2016"
+        },
+        {
+          "held_out_env": "NEH1_2016"
+        },
+        {
+          "held_out_env": "NEH4_2016"
+        },
+        {
+          "held_out_env": "NYH1_2016"
+        },
+        {
+          "held_out_env": "NYH2_2016"
+        },
+        {
+          "held_out_env": "OHH1_2016"
+        },
+        {
+          "held_out_env": "ONH1_2016"
+        },
+        {
+          "held_out_env": "ONH2_2016"
+        },
+        {
+          "held_out_env": "TXH1_2016"
+        },
+        {
+          "held_out_env": "TXH2_2016"
+        },
+        {
+          "held_out_env": "WIH1_2016"
+        },
+        {
+          "held_out_env": "WIH2_2016"
+        },
+        {
+          "held_out_env": "ARH1_2017"
+        },
+        {
+          "held_out_env": "ARH2_2017"
+        },
+        {
+          "held_out_env": "COH1_2017"
+        },
+        {
+          "held_out_env": "DEH1_2017"
+        },
+        {
+          "held_out_env": "GAH1_2017"
+        },
+        {
+          "held_out_env": "GAH2_2017"
+        },
+        {
+          "held_out_env": "IAH1_2017"
+        },
+        {
+          "held_out_env": "IAH2_2017"
+        },
+        {
+          "held_out_env": "IAH3_2017"
+        },
+        {
+          "held_out_env": "IAH4_2017"
+        },
+        {
+          "held_out_env": "ILH1_2017"
+        },
+        {
+          "held_out_env": "INH1_2017"
+        },
+        {
+          "held_out_env": "MIH1_2017"
+        },
+        {
+          "held_out_env": "MNH1_2017"
+        },
+        {
+          "held_out_env": "MOH1_2017"
+        },
+        {
+          "held_out_env": "NCH1_2017"
+        },
+        {
+          "held_out_env": "NEH3_2017"
+        },
+        {
+          "held_out_env": "NEH4_2017"
+        },
+        {
+          "held_out_env": "NYH1_2017"
+        },
+        {
+          "held_out_env": "NYH2_2017"
+        },
+        {
+          "held_out_env": "NYH3_2017"
+        },
+        {
+          "held_out_env": "OHH1_2017"
+        },
+        {
+          "held_out_env": "ONH1_2017"
+        },
+        {
+          "held_out_env": "ONH2_2017"
+        },
+        {
+          "held_out_env": "TXH1-Dry_2017"
+        },
+        {
+          "held_out_env": "TXH1-Early_2017"
+        },
+        {
+          "held_out_env": "TXH1-Late_2017"
+        },
+        {
+          "held_out_env": "TXH2_2017"
+        },
+        {
+          "held_out_env": "WIH1_2017"
+        },
+        {
+          "held_out_env": "WIH2_2017"
+        },
+        {
+          "held_out_env": "ARH1_2018"
+        },
+        {
+          "held_out_env": "ARH2_2018"
+        },
+        {
+          "held_out_env": "DEH1_2018"
+        },
+        {
+          "held_out_env": "GAH1_2018"
+        },
+        {
+          "held_out_env": "GAH2_2018"
+        },
+        {
+          "held_out_env": "IAH1_2018"
+        },
+        {
+          "held_out_env": "IAH2_2018"
+        },
+        {
+          "held_out_env": "IAH3_2018"
+        },
+        {
+          "held_out_env": "IAH4_2018"
+        },
+        {
+          "held_out_env": "ILH1_2018"
+        },
+        {
+          "held_out_env": "INH1_2018"
+        },
+        {
+          "held_out_env": "KSH1_2018"
+        },
+        {
+          "held_out_env": "MIH1_2018"
+        },
+        {
+          "held_out_env": "MNH1_2018"
+        },
+        {
+          "held_out_env": "MOH1_1_2018"
+        },
+        {
+          "held_out_env": "MOH1_2_2018"
+        },
+        {
+          "held_out_env": "NCH1_2018"
+        },
+        {
+          "held_out_env": "NEH2_2018"
+        },
+        {
+          "held_out_env": "NYH1_2018"
+        },
+        {
+          "held_out_env": "NYH2_2018"
+        },
+        {
+          "held_out_env": "NYH3_2018"
+        },
+        {
+          "held_out_env": "OHH1_2018"
+        },
+        {
+          "held_out_env": "SCH1_2018"
+        },
+        {
+          "held_out_env": "TXH1-Dry_2018"
+        },
+        {
+          "held_out_env": "TXH1-Early_2018"
+        },
+        {
+          "held_out_env": "TXH1-Late_2018"
+        },
+        {
+          "held_out_env": "TXH2_2018"
+        },
+        {
+          "held_out_env": "WIH1_2018"
+        },
+        {
+          "held_out_env": "WIH2_2018"
+        },
+        {
+          "held_out_env": "DEH1_2019"
+        },
+        {
+          "held_out_env": "GAH1_2019"
+        },
+        {
+          "held_out_env": "GAH2_2019"
+        },
+        {
+          "held_out_env": "GEH1_2019"
+        },
+        {
+          "held_out_env": "IAH1_2019"
+        },
+        {
+          "held_out_env": "IAH2_2019"
+        },
+        {
+          "held_out_env": "IAH3_2019"
+        },
+        {
+          "held_out_env": "IAH4_2019"
+        },
+        {
+          "held_out_env": "ILH1_2019"
+        },
+        {
+          "held_out_env": "INH1_2019"
+        },
+        {
+          "held_out_env": "MIH1_2019"
+        },
+        {
+          "held_out_env": "MNH1_2019"
+        },
+        {
+          "held_out_env": "MOH1_2019"
+        },
+        {
+          "held_out_env": "NCH1_2019"
+        },
+        {
+          "held_out_env": "NEH1_2019"
+        },
+        {
+          "held_out_env": "NEH2_2019"
+        },
+        {
+          "held_out_env": "NYH1_2019"
+        },
+        {
+          "held_out_env": "NYH2_2019"
+        },
+        {
+          "held_out_env": "NYH3_2019"
+        },
+        {
+          "held_out_env": "OHH1_2019"
+        },
+        {
+          "held_out_env": "ONH2_2019"
+        },
+        {
+          "held_out_env": "SCH1_2019"
+        },
+        {
+          "held_out_env": "TXH1_2019"
+        },
+        {
+          "held_out_env": "TXH2_2019"
+        },
+        {
+          "held_out_env": "TXH3_2019"
+        },
+        {
+          "held_out_env": "TXH4_2019"
+        },
+        {
+          "held_out_env": "WIH1_2019"
+        },
+        {
+          "held_out_env": "WIH2_2019"
+        },
+        {
+          "held_out_env": "DEH1_2020"
+        },
+        {
+          "held_out_env": "GAH1_2020"
+        },
+        {
+          "held_out_env": "GAH2_2020"
+        },
+        {
+          "held_out_env": "GEH1_2020"
+        },
+        {
+          "held_out_env": "IAH1_2020"
+        },
+        {
+          "held_out_env": "INH1_2020"
+        },
+        {
+          "held_out_env": "MIH1_2020"
+        },
+        {
+          "held_out_env": "MNH1_2020"
+        },
+        {
+          "held_out_env": "MOH1_1_2020"
+        },
+        {
+          "held_out_env": "MOH1_2_2020"
+        },
+        {
+          "held_out_env": "NCH1_2020"
+        },
+        {
+          "held_out_env": "NEH1_2020"
+        },
+        {
+          "held_out_env": "NEH2_2020"
+        },
+        {
+          "held_out_env": "NEH3_2020"
+        },
+        {
+          "held_out_env": "NYH2_2020"
+        },
+        {
+          "held_out_env": "NYH3_2020"
+        },
+        {
+          "held_out_env": "OHH1_2020"
+        },
+        {
+          "held_out_env": "SCH1_2020"
+        },
+        {
+          "held_out_env": "TXH1_2020"
+        },
+        {
+          "held_out_env": "TXH2_2020"
+        },
+        {
+          "held_out_env": "TXH3_2020"
+        },
+        {
+          "held_out_env": "WIH1_2020"
+        },
+        {
+          "held_out_env": "WIH2_2020"
+        },
+        {
+          "held_out_env": "WIH3_2020"
+        },
+        {
+          "held_out_env": "DEH1_2021"
+        },
+        {
+          "held_out_env": "GAH1_2021"
+        },
+        {
+          "held_out_env": "GAH2_2021"
+        },
+        {
+          "held_out_env": "GEH1_2021"
+        },
+        {
+          "held_out_env": "IAH1_2021"
+        },
+        {
+          "held_out_env": "IAH2_2021"
+        },
+        {
+          "held_out_env": "IAH3_2021"
+        },
+        {
+          "held_out_env": "IAH4_2021"
+        },
+        {
+          "held_out_env": "ILH1_2021"
+        },
+        {
+          "held_out_env": "INH1_2021"
+        },
+        {
+          "held_out_env": "MIH1_2021"
+        },
+        {
+          "held_out_env": "MNH1_2021"
+        },
+        {
+          "held_out_env": "NCH1_2021"
+        },
+        {
+          "held_out_env": "NEH1_2021"
+        },
+        {
+          "held_out_env": "NEH2_2021"
+        },
+        {
+          "held_out_env": "NEH3_2021"
+        },
+        {
+          "held_out_env": "NYH2_2021"
+        },
+        {
+          "held_out_env": "NYH3_2021"
+        },
+        {
+          "held_out_env": "SCH1_2021"
+        },
+        {
+          "held_out_env": "TXH1_2021"
+        },
+        {
+          "held_out_env": "TXH2_2021"
+        },
+        {
+          "held_out_env": "TXH3_2021"
+        },
+        {
+          "held_out_env": "WIH1_2021"
+        },
+        {
+          "held_out_env": "WIH2_2021"
+        },
+        {
+          "held_out_env": "WIH3_2021"
+        },
+        {
+          "held_out_env": "DEH1_2022"
+        },
+        {
+          "held_out_env": "GAH1_2022"
+        },
+        {
+          "held_out_env": "GAH2_2022"
+        },
+        {
+          "held_out_env": "GEH1_2022"
+        },
+        {
+          "held_out_env": "IAH1_2022"
+        },
+        {
+          "held_out_env": "IAH2_2022"
+        },
+        {
+          "held_out_env": "IAH3_2022"
+        },
+        {
+          "held_out_env": "IAH4_2022"
+        },
+        {
+          "held_out_env": "ILH1_2022"
+        },
+        {
+          "held_out_env": "INH1_2022"
+        },
+        {
+          "held_out_env": "MIH1_2022"
+        },
+        {
+          "held_out_env": "MNH1_2022"
+        },
+        {
+          "held_out_env": "MOH2_2022"
+        },
+        {
+          "held_out_env": "NCH1_2022"
+        },
+        {
+          "held_out_env": "NEH1_2022"
+        },
+        {
+          "held_out_env": "NEH2_2022"
+        },
+        {
+          "held_out_env": "NEH3_2022"
+        },
+        {
+          "held_out_env": "NYH2_2022"
+        },
+        {
+          "held_out_env": "NYH3_2022"
+        },
+        {
+          "held_out_env": "OHH1_2022"
+        },
+        {
+          "held_out_env": "SCH1_2022"
+        },
+        {
+          "held_out_env": "TXH1_2022"
+        },
+        {
+          "held_out_env": "TXH2_2022"
+        },
+        {
+          "held_out_env": "TXH3_2022"
+        },
+        {
+          "held_out_env": "WIH1_2022"
+        },
+        {
+          "held_out_env": "WIH2_2022"
+        },
+        {
+          "held_out_env": "WIH3_2022"
+        },
+        {
+          "held_out_env": "DEH1_2023"
+        },
+        {
+          "held_out_env": "GAH1_2023"
+        },
+        {
+          "held_out_env": "GAH2_2023"
+        },
+        {
+          "held_out_env": "IAH1_2023"
+        },
+        {
+          "held_out_env": "IAH2_2023"
+        },
+        {
+          "held_out_env": "IAH3_2023"
+        },
+        {
+          "held_out_env": "IAH4_2023"
+        },
+        {
+          "held_out_env": "ILH1_2023"
+        },
+        {
+          "held_out_env": "INH1_2023"
+        },
+        {
+          "held_out_env": "MIH1_2023"
+        },
+        {
+          "held_out_env": "MNH1_2023"
+        },
+        {
+          "held_out_env": "MOH1_2023"
+        },
+        {
+          "held_out_env": "MOH2_2023"
+        },
+        {
+          "held_out_env": "NCH1_2023"
+        },
+        {
+          "held_out_env": "NEH1_2023"
+        },
+        {
+          "held_out_env": "NEH3_2023"
+        },
+        {
+          "held_out_env": "NYH2_2023"
+        },
+        {
+          "held_out_env": "NYH3_2023"
+        },
+        {
+          "held_out_env": "OHH1_2023"
+        },
+        {
+          "held_out_env": "SCH1_2023"
+        },
+        {
+          "held_out_env": "TXH1_2023"
+        },
+        {
+          "held_out_env": "TXH2_2023"
+        },
+        {
+          "held_out_env": "TXH3_2023"
+        },
+        {
+          "held_out_env": "WIH1_2023"
+        },
+        {
+          "held_out_env": "WIH2_2023"
+        },
+        {
+          "held_out_env": "WIH3_2023"
+        }
+      ]
+    },
+    "year_forward": {
+      "train_dev_years": [
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "final_audit_year": 2023,
+      "final_audit_envs": [
+        "DEH1_2023",
+        "GAH1_2023",
+        "GAH2_2023",
+        "IAH1_2023",
+        "IAH2_2023",
+        "IAH3_2023",
+        "IAH4_2023",
+        "ILH1_2023",
+        "INH1_2023",
+        "MIH1_2023",
+        "MNH1_2023",
+        "MOH1_2023",
+        "MOH2_2023",
+        "NCH1_2023",
+        "NEH1_2023",
+        "NEH3_2023",
+        "NYH2_2023",
+        "NYH3_2023",
+        "OHH1_2023",
+        "SCH1_2023",
+        "TXH1_2023",
+        "TXH2_2023",
+        "TXH3_2023",
+        "WIH1_2023",
+        "WIH2_2023",
+        "WIH3_2023"
+      ],
+      "note": "proposed: latest year reserved as frozen final audit; development uses leave-environment-out within earlier years only"
+    }
+  }
+}

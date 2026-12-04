@@ -1,0 +1,122 @@
+contract_id: maize_t3_select_2022
+version: 1
+goal_revision: goal_maize_t3_2022_v1
+description: Select the top 10% of the maize materials tested in each season-2022
+  trial on yield predicted from earlier seasons only; thresholds fixed before any
+  selection evaluation.
+scope:
+  crop: maize
+  trait: yield
+  trait_unit: Mg/ha
+  population:
+  - LH123HT
+  - LH195
+  - LH244
+  - MO17
+  - OH43
+  - PH207
+  - PHAJ0
+  - PHG47
+  - PHK76
+  - PHM49
+  - PHN82
+  - PHTD5
+  environments:
+  - DEH1_2022
+  - GAH1_2022
+  - GAH2_2022
+  - GEH1_2022
+  - IAH1_2022
+  - IAH2_2022
+  - IAH3_2022
+  - IAH4_2022
+  - ILH1_2022
+  - INH1_2022
+  - MIH1_2022
+  - MNH1_2022
+  - MOH2_2022
+  - NCH1_2022
+  - NEH1_2022
+  - NEH2_2022
+  - NEH3_2022
+  - NYH3_2022
+  - OHH1_2022
+  - SCH1_2022
+  - TXH1_2022
+  - TXH2_2022
+  - TXH3_2022
+  - WIH1_2022
+  - WIH2_2022
+  - WIH3_2022
+  intended_use: retrospective_selection
+  info_cutoff_year: 2022
+inputs:
+  source_manifest: data/raw/source_manifest.json
+  split_manifest: data/manifests/maize/split_frozen.json
+preconditions:
+- sample_ids_aligned
+- no_target_label_in_training
+postconditions:
+- every_target_environment_has_predictions
+obligations:
+- id: o_qc
+  description: Every predicted material is a usable, genotyped development material.
+  claim_type: universal
+  claim_over: materials
+  validator: sample_qc
+  accepted_validator_versions:
+  - v1
+  evidence_type: qc_report
+  mandatory: true
+- id: o_no_leak
+  description: No fold trains on its own or a later season; nothing sealed is predicted.
+  claim_type: universal
+  claim_over: materials
+  validator: leakage_check
+  accepted_validator_versions:
+  - v1
+  evidence_type: leakage_report
+  mandatory: true
+- id: o_gain
+  description: Mean realised standardised selection differential (top 10% per trial).
+  claim_type: aggregate
+  claim_over: environments
+  validator: selection_eval
+  accepted_validator_versions: &id001
+  - v1
+  evidence_type: selection_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: selection_differential
+  aggregation: mean_over_elements
+  threshold: 0.25
+- id: o_sel_beats_baseline
+  description: Not worse than selecting on the group mean, on average.
+  claim_type: aggregate
+  claim_over: environments
+  validator: selection_eval
+  accepted_validator_versions: *id001
+  evidence_type: selection_evaluation
+  required_design: year_forward
+  model: family_plus_ridge
+  mandatory: true
+  metric: selection_differential_minus_family_mean
+  aggregation: mean_over_elements
+  threshold: 0.0
+authority:
+  allowed_capabilities:
+  - train_model
+  - evaluate_model
+  allow_goal_change: false
+  allowed_weakening: []
+budget:
+  max_seconds: 3600
+risk:
+  level: low
+  note: retrospective analysis; no field action
+effects: []
+failure:
+  on_missing_evidence: defer
+  on_unknown: defer
+  on_obligation_not_met: stop

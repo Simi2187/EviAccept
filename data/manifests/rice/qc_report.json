@@ -1,0 +1,22 @@
+{
+  "crop": "rice",
+  "generated": "2026-10-05",
+  "phenotype_records": 3132,
+  "environments": 15,
+  "materials_total": 106,
+  "materials_usable": 106,
+  "materials_excluded_by_reason": {},
+  "replicated_env_material_trait": 0,
+  "unit_checks": [],
+  "genotype": {
+    "file": "12284_2023_623_MOESM3_ESM.txt",
+    "markers": 882,
+    "samples": 107,
+    "missing_rate_overall": 0.0
+  },
+  "notes": [
+    "Values are per-environment BLUPs published by the authors, not plot records; replicate structure is not available.",
+    "Environment = location x year x season; the source gives no families, all lines are in one group.",
+    "GID(s) ['4016512'] carry conflicting duplicate values in the same environment and trait; excluded as ambiguous identity (54 rows)"
+  ]
+}

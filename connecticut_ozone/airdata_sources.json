@@ -1,0 +1,10 @@
+{
+  "daily_44201_2023.zip": {
+    "url": "https://aqs.epa.gov/aqsweb/airdata/daily_44201_2023.zip",
+    "sha256": "511cff78de12318301399bb8614a774145cb0f95fb9c522bd405acd82e114bbd"
+  },
+  "annual_conc_by_monitor_2023.zip": {
+    "url": "https://aqs.epa.gov/aqsweb/airdata/annual_conc_by_monitor_2023.zip",
+    "sha256": "5e118442dd01791c08880cb5836d9b5b13d461b7230fe39f2cb2718c4d2ecc96"
+  }
+}

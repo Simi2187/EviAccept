@@ -1,0 +1,51 @@
+{
+  "crop": "soybean",
+  "generated": "2026-10-04",
+  "phenotype_records": 73293,
+  "environments": 19,
+  "materials_total": 5219,
+  "materials_usable": 5181,
+  "materials_excluded_by_reason": {
+    "no genotype record under this identifier": 31,
+    "identifier appears in more than one group (check or parent); not merged automatically": 7
+  },
+  "replicated_env_material_trait": 7037,
+  "unit_checks": [
+    {
+      "trait": "yield",
+      "rule": "Yld (kg/ha) == Yld (bu/a) * 67.25",
+      "pairs": 66684,
+      "violations": 0,
+      "max_relative_error": 0.006352642228601007,
+      "one_side_missing": 0
+    },
+    {
+      "trait": "plant_height",
+      "rule": "Ht (cm) == Ht (in) * 2.54",
+      "pairs": 57818,
+      "violations": 0,
+      "max_relative_error": 0.0020402308011093773,
+      "one_side_missing": 4
+    }
+  ],
+  "genotype": {
+    "file": "SoyNAM_parents_and_progeny_4312_SNP_genotypes_Wm82.a2.tsv.gz",
+    "markers": 4312,
+    "samples": 5189,
+    "call_counts": {
+      "B": 7828076,
+      "A": 7780811,
+      "-": 5695894,
+      "H": 1070187
+    },
+    "missing_rate_overall": 0.25456545904333805,
+    "samples_missing_rate_gt_0.5": 9,
+    "markers_missing_rate_gt_0.5": 222
+  },
+  "notes": [
+    "Mat and R1 are month-day date codes; Days to Mat is used instead.",
+    "Moisture is a harvest condition and is not exposed as a trait.",
+    "Genotype codes: A and B are homozygous for the common-parent (IA3023) or founder allele, H heterozygous, '-' missing.",
+    "1 source row(s) without Env/Year/Loc excluded: ['soynam_row_73293']"
+  ]
+}

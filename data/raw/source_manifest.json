@@ -1,0 +1,169 @@
+{
+  "generated": "2026-10-04",
+  "sources": {
+    "soybean_soynam": {
+      "dataset": "SoyNAM (Soybean Nested Association Mapping)",
+      "origin": "https://data.soybase.org/annex/Glycine/max/projects/SoyNAM/",
+      "citation": "Diers et al. 2018, G3; SoyBase SoyNAM project",
+      "role": "main experiments (all RQs)",
+      "files": [
+        {
+          "path": "soybean_soynam/Diers_et_al_G3_2018_Table_S1.xlsx",
+          "bytes": 59480,
+          "sha256": "6c7c899ee440942fdf0952f0629cdb3d919060e0276771665344583627575795"
+        },
+        {
+          "path": "soybean_soynam/SoyNAM_all_familes_phenotype_data.tsv.gz",
+          "bytes": 2068169,
+          "sha256": "65b7ca9635f0aebd411fad84b3d212f13c8f9c5df0ca381a117def995ebdb0e8"
+        },
+        {
+          "path": "soybean_soynam/SoyNAM_parent_codes.xlsx",
+          "bytes": 16838,
+          "sha256": "02cbdf89533aed763ddc92b7c0e94bb5c8c2ff8d0d5d146826b3a661ee2377bb"
+        },
+        {
+          "path": "soybean_soynam/SoyNAM_parents_4312_SNP_genotypes_Wm82.a2.tsv.gz",
+          "bytes": 74228,
+          "sha256": "22ce7305efdef51cc7b8ea219ea7f47a7ceab65765e8e9dff7162c9ae4712d55"
+        },
+        {
+          "path": "soybean_soynam/SoyNAM_parents_and_progeny_4312_SNP_genotypes_Wm82.a2.tsv.gz",
+          "bytes": 3155768,
+          "sha256": "1b5d81274bae01b2a2cc013db1b80c3354af6b9d502cd964a0a0458bdb6770c4"
+        }
+      ]
+    },
+    "rice_irri": {
+      "dataset": "IRRI elite breeding lines, multi-environment trials 2018-2020",
+      "origin": "Europe PMC supplementary files of PMC9908796",
+      "citation": "Nguyen et al. 2023, Rice 16:7, doi:10.1186/s12284-023-00623-6",
+      "role": "RQ5 cross-crop reuse check",
+      "files": [
+        {
+          "path": "rice_irri/12284_2023_623_MOESM1_ESM.xlsx",
+          "bytes": 451982,
+          "sha256": "efe2328c8d21e7df9af464ada019fea5f4f1a934cf05032467da133575f34aa5"
+        },
+        {
+          "path": "rice_irri/12284_2023_623_MOESM2_ESM.pdf",
+          "bytes": 2538441,
+          "sha256": "9efb03bad4e5cf26b5caef544f04edaf874a3f8605c63103bea4867afedd005e"
+        },
+        {
+          "path": "rice_irri/12284_2023_623_MOESM3_ESM.txt",
+          "bytes": 233387,
+          "sha256": "800388b86ca68699e18a71c38a0e84b93750cb97ac94fdfb31d7bd4b05f0f3db"
+        },
+        {
+          "path": "rice_irri/12284_2023_623_MOESM4_ESM.csv",
+          "bytes": 150145,
+          "sha256": "eb9563b820dbc4d695dd66033ffb1c830b8e42939645519839fd85d8659f5417"
+        },
+        {
+          "path": "rice_irri/12284_2023_623_MOESM5_ESM.csv",
+          "bytes": 2161,
+          "sha256": "7522993c26844bd21b2460a51cd6bc2dab88b33eeb9f2e1ee35302e0c1ef27fc"
+        },
+        {
+          "path": "rice_irri/12284_2023_623_MOESM6_ESM.zip",
+          "bytes": 8380,
+          "sha256": "159460fa3848990190b54ab5deb1549e72dd1d92da1c1aeedeca1221e70fb8ab"
+        }
+      ]
+    },
+    "maize_g2f": {
+      "dataset": "Genomes to Fields 2024 Maize GxE Prediction Competition",
+      "origin": "https://doi.org/10.25739/78mn-4394 (CyVerse Data Commons, manual download)",
+      "citation": "Genomes to Fields 2025, CyVerse Data Commons; license PDDL",
+      "role": "extension experiments",
+      "files": [
+        {
+          "path": "maize_g2f/Testing_data/1_Submission_Template_2024.csv",
+          "bytes": 336283,
+          "sha256": "80969670ef0f61c16d3dcaa1c410b1f1c628a2d0ca3ad21d444236e7ce8c4178"
+        },
+        {
+          "path": "maize_g2f/Testing_data/2_Testing_Meta_Data_2024.csv",
+          "bytes": 10888,
+          "sha256": "10bdecd20bc15bfe7354a6b1ee39eb0b9d206f0dfe4d220386c17dea86fffdab"
+        },
+        {
+          "path": "maize_g2f/Testing_data/3_Testing_Soil_Data_2024.csv",
+          "bytes": 3697,
+          "sha256": "040b0c1cb8f9be58acc74168dc89540973d212fb3f68980124ea5a3d571b15db"
+        },
+        {
+          "path": "maize_g2f/Testing_data/4_Testing_Weather_Data_2024_full_year.csv",
+          "bytes": 702794,
+          "sha256": "1a9db3c7a992e89e0de1e48b7dc4afae0c9181abc3413b48a9fd86767793a1a8"
+        },
+        {
+          "path": "maize_g2f/Testing_data/4_Testing_Weather_Data_2024_seasons_only.csv",
+          "bytes": 424779,
+          "sha256": "c922a220de2f2afdefcc4c4bd69e2921f97763613be63b93844aabd05b920f86"
+        },
+        {
+          "path": "maize_g2f/Testing_data/6_Testing_EC_Data_2024.csv",
+          "bytes": 189448,
+          "sha256": "677d82e5214bc26ca198ef5a237790e4d01b5e64f9a742c40b3a40b5091f2810"
+        },
+        {
+          "path": "maize_g2f/Testing_data/7_Testing_Observed_Values.csv",
+          "bytes": 420463,
+          "sha256": "8bd354c44bce50abd09a9839272112fdb34bdb96ec6e37ae644eda916aeeabcc"
+        },
+        {
+          "path": "maize_g2f/Training_data/1_Training_Trait_Data_2014_2023.csv",
+          "bytes": 31590253,
+          "sha256": "f206848428c9e7ff330716b0fc46ed78590deeb6dd38433b0b1b23a0390a21fb"
+        },
+        {
+          "path": "maize_g2f/Training_data/2_Training_Meta_Data_2014_2023.csv",
+          "bytes": 100073,
+          "sha256": "6a251804d60a0cf12f7a0daf97db5e8982846444670ee7664d879f48558b6049"
+        },
+        {
+          "path": "maize_g2f/Training_data/3_Training_Soil_Data_2015_2023.csv",
+          "bytes": 28101,
+          "sha256": "69d1710fd5cc7493f9a3d5ba29c7f7643507b8092b804bb6ed763f80747ee92f"
+        },
+        {
+          "path": "maize_g2f/Training_data/4_Training_Weather_Data_2014_2023_full_year.csv",
+          "bytes": 10460386,
+          "sha256": "f9655f9db6df859cbd79b9be3ecead2c9229ad179b72a0292fd82d100e77865a"
+        },
+        {
+          "path": "maize_g2f/Training_data/4_Training_Weather_Data_2014_2023_seasons_only.csv",
+          "bytes": 5493581,
+          "sha256": "856b0bbb5b977cd7d3e136839361bad08e2c3fac7255b92f77701c3f4959c3b1"
+        },
+        {
+          "path": "maize_g2f/Training_data/5_Genotype_Data_All_2014_2025_Hybrids.vcf",
+          "bytes": 57432657,
+          "sha256": "28f2e8c6c933539af4dfdd966df77f773dfdc925e6f3235ecb20d52b92acce6c"
+        },
+        {
+          "path": "maize_g2f/Training_data/6_Training_EC_Data_2014_2023.csv",
+          "bytes": 1971244,
+          "sha256": "9c48970244924ab40676804092956979ac71f08d7785b4abdb4ea3c505d6c2d6"
+        },
+        {
+          "path": "maize_g2f/Training_data/COMPETITION_DATA_README.docx",
+          "bytes": 313974,
+          "sha256": "9e443b74739b73115d841952bf54983b85467187b525ae5345dd28a37419b70b"
+        },
+        {
+          "path": "maize_g2f/Training_data/key_inbreds_G2F_2014-2025.txt",
+          "bytes": 230157,
+          "sha256": "777ec95657a573b132cc840c46fbfb6784760f98a209a80b33f30ae989447831"
+        },
+        {
+          "path": "maize_g2f/Training_data/readme.txt",
+          "bytes": 4576,
+          "sha256": "e19bc396a7a231999674701f86c7aedb991241a103b78a9fc9a4906269485f2f"
+        }
+      ]
+    }
+  }
+}

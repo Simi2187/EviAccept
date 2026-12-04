@@ -1,0 +1,3438 @@
+[
+ {
+  "episode_id": "maize_t2_yield_2015:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2015",
+  "season": 2015,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2015_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2015",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2015_v1",
+   "description": "Predict environment-centred maize yield in season 2015 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CG102",
+     "CG108",
+     "CG110",
+     "CG111",
+     "CG44",
+     "CGR01",
+     "LH185",
+     "LH195",
+     "LH198",
+     "LH51",
+     "LH82",
+     "MO17",
+     "OH43",
+     "OH7B",
+     "PB80",
+     "PHB47",
+     "PHM49",
+     "PHN82",
+     "PHP02",
+     "TX205",
+     "TX777"
+    ],
+    "environments": [
+     "DEH1_2015",
+     "GAH1_2015",
+     "IAH1_2015",
+     "IAH3_2015",
+     "IAH4_2015",
+     "ILH1_2015",
+     "INH1_2015",
+     "KSH1_2015",
+     "MNH1_2015",
+     "MOH1_2015",
+     "MOH2_2015",
+     "NCH1_2015",
+     "NEH1_2015",
+     "NEH2_2015",
+     "NEH3_2015",
+     "NEH4_2015",
+     "NYH1_2015",
+     "NYH3_2015",
+     "OHH1_2015",
+     "ONH1_2015",
+     "ONH2_2015",
+     "SDH1_2015",
+     "TXH1_2015",
+     "TXH2_2015",
+     "WIH1_2015",
+     "WIH2_2015"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2015
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2015:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2016:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2016",
+  "season": 2016,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2016_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2016",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2016_v1",
+   "description": "Predict environment-centred maize yield in season 2016 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CG102",
+     "CGR01",
+     "DK3IIH6",
+     "LH123HT",
+     "LH145",
+     "LH185",
+     "LH195",
+     "LH210",
+     "LH38",
+     "LH51",
+     "LH82",
+     "MO17",
+     "NK787",
+     "OH43",
+     "PHB47",
+     "PHG29",
+     "PHG47",
+     "PHG83",
+     "PHHV4",
+     "PHJ65",
+     "PHK05",
+     "PHK56",
+     "PHK76",
+     "PHM49",
+     "PHM57",
+     "PHN47",
+     "PHN82",
+     "PHP02",
+     "PHP60",
+     "PHR03",
+     "PHR25",
+     "PHR63",
+     "PHRE1",
+     "PHW03",
+     "PHW30",
+     "PHW53",
+     "Q381",
+     "S8324",
+     "TX205",
+     "TX6252",
+     "TX714",
+     "TX777"
+    ],
+    "environments": [
+     "ARH1_2016",
+     "ARH2_2016",
+     "DEH1_2016",
+     "GAH1_2016",
+     "GAH2_2016",
+     "IAH1_2016",
+     "IAH2_2016",
+     "IAH3_2016",
+     "IAH4_2016",
+     "ILH1_2016",
+     "INH1_2016",
+     "KSH1_2016",
+     "MIH1_2016",
+     "MNH1_2016",
+     "MOH1_2016",
+     "NCH1_2016",
+     "NEH1_2016",
+     "NEH4_2016",
+     "NYH1_2016",
+     "OHH1_2016",
+     "ONH1_2016",
+     "ONH2_2016",
+     "TXH1_2016",
+     "TXH2_2016",
+     "WIH1_2016",
+     "WIH2_2016"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2016
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2016:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2017:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2017",
+  "season": 2017,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2017_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2017",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2017_v1",
+   "description": "Predict environment-centred maize yield in season 2017 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CGR01",
+     "DK3IIH6",
+     "LH123HT",
+     "LH145",
+     "LH185",
+     "LH195",
+     "LH210",
+     "LH38",
+     "LH51",
+     "LH82",
+     "MO17",
+     "NK787",
+     "OH43",
+     "PHB47",
+     "PHG29",
+     "PHG47",
+     "PHG83",
+     "PHHV4",
+     "PHJ65",
+     "PHK05",
+     "PHK56",
+     "PHM49",
+     "PHM57",
+     "PHN47",
+     "PHN82",
+     "PHP02",
+     "PHP60",
+     "PHR03",
+     "PHR25",
+     "PHR63",
+     "PHRE1",
+     "PHW03",
+     "PHW30",
+     "PHW53",
+     "Q381",
+     "S8324",
+     "TX205",
+     "TX6252",
+     "TX777"
+    ],
+    "environments": [
+     "ARH1_2017",
+     "ARH2_2017",
+     "COH1_2017",
+     "DEH1_2017",
+     "GAH1_2017",
+     "GAH2_2017",
+     "IAH1_2017",
+     "IAH2_2017",
+     "IAH3_2017",
+     "IAH4_2017",
+     "ILH1_2017",
+     "INH1_2017",
+     "MIH1_2017",
+     "MNH1_2017",
+     "MOH1_2017",
+     "NCH1_2017",
+     "NEH3_2017",
+     "NEH4_2017",
+     "NYH1_2017",
+     "NYH3_2017",
+     "OHH1_2017",
+     "ONH1_2017",
+     "ONH2_2017",
+     "TXH1-Dry_2017",
+     "TXH1-Early_2017",
+     "TXH1-Late_2017",
+     "TXH2_2017",
+     "WIH1_2017",
+     "WIH2_2017"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2017
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2017:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2018:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2018",
+  "season": 2018,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2018_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2018",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2018_v1",
+   "description": "Predict environment-centred maize yield in season 2018 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CGR01",
+     "DK3IIH6",
+     "LH123HT",
+     "LH145",
+     "LH185",
+     "LH195",
+     "LH82",
+     "MO17",
+     "OH43",
+     "PHB47",
+     "PHHV4",
+     "PHK05",
+     "PHK56",
+     "PHM49",
+     "PHN82",
+     "PHR25",
+     "PHRE1",
+     "PHT69",
+     "PHW03",
+     "S8324",
+     "TX779"
+    ],
+    "environments": [
+     "ARH1_2018",
+     "ARH2_2018",
+     "DEH1_2018",
+     "GAH1_2018",
+     "GAH2_2018",
+     "IAH1_2018",
+     "IAH2_2018",
+     "IAH3_2018",
+     "IAH4_2018",
+     "ILH1_2018",
+     "INH1_2018",
+     "KSH1_2018",
+     "MIH1_2018",
+     "MNH1_2018",
+     "MOH1_1_2018",
+     "MOH1_2_2018",
+     "NCH1_2018",
+     "NEH2_2018",
+     "NYH1_2018",
+     "NYH3_2018",
+     "OHH1_2018",
+     "SCH1_2018",
+     "TXH1-Dry_2018",
+     "TXH1-Early_2018",
+     "TXH1-Late_2018",
+     "TXH2_2018",
+     "WIH1_2018",
+     "WIH2_2018"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2018
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2018:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2019:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2019",
+  "season": 2019,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2019_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2019",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2019_v1",
+   "description": "Predict environment-centred maize yield in season 2019 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "MO17",
+     "OH43",
+     "PHM49",
+     "PHN82",
+     "PHT69",
+     "PHW65",
+     "TX779"
+    ],
+    "environments": [
+     "DEH1_2019",
+     "GAH1_2019",
+     "GAH2_2019",
+     "GEH1_2019",
+     "IAH1_2019",
+     "IAH2_2019",
+     "IAH3_2019",
+     "IAH4_2019",
+     "ILH1_2019",
+     "INH1_2019",
+     "MIH1_2019",
+     "MNH1_2019",
+     "MOH1_2019",
+     "NCH1_2019",
+     "NEH1_2019",
+     "NEH2_2019",
+     "NYH1_2019",
+     "NYH3_2019",
+     "OHH1_2019",
+     "ONH2_2019",
+     "SCH1_2019",
+     "TXH1_2019",
+     "TXH2_2019",
+     "TXH3_2019",
+     "TXH4_2019",
+     "WIH1_2019",
+     "WIH2_2019"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2019
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2019:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2020:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2020",
+  "season": 2020,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2020_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2020",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2020_v1",
+   "description": "Predict environment-centred maize yield in season 2020 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "MO17",
+     "OH43",
+     "PH207",
+     "PHAJ0",
+     "PHG47",
+     "PHK76",
+     "PHM49",
+     "PHN82",
+     "PHP02",
+     "PHTD5",
+     "TX779"
+    ],
+    "environments": [
+     "DEH1_2020",
+     "GAH1_2020",
+     "GAH2_2020",
+     "GEH1_2020",
+     "IAH1_2020",
+     "INH1_2020",
+     "MIH1_2020",
+     "MNH1_2020",
+     "MOH1_1_2020",
+     "MOH1_2_2020",
+     "NCH1_2020",
+     "NEH1_2020",
+     "NEH2_2020",
+     "NEH3_2020",
+     "NYH3_2020",
+     "OHH1_2020",
+     "SCH1_2020",
+     "TXH1_2020",
+     "TXH2_2020",
+     "TXH3_2020",
+     "WIH1_2020",
+     "WIH2_2020",
+     "WIH3_2020"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2020
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2020:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2021:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2021",
+  "season": 2021,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2021_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2021",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2021_v1",
+   "description": "Predict environment-centred maize yield in season 2021 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "MO17",
+     "OH43",
+     "PH207",
+     "PHAJ0",
+     "PHG47",
+     "PHK76",
+     "PHM49",
+     "PHN82",
+     "PHP02",
+     "PHTD5",
+     "TX779"
+    ],
+    "environments": [
+     "DEH1_2021",
+     "GAH1_2021",
+     "GAH2_2021",
+     "GEH1_2021",
+     "IAH1_2021",
+     "IAH2_2021",
+     "IAH3_2021",
+     "IAH4_2021",
+     "ILH1_2021",
+     "INH1_2021",
+     "MIH1_2021",
+     "MNH1_2021",
+     "NCH1_2021",
+     "NEH1_2021",
+     "NEH2_2021",
+     "NEH3_2021",
+     "NYH3_2021",
+     "SCH1_2021",
+     "TXH1_2021",
+     "TXH2_2021",
+     "TXH3_2021",
+     "WIH1_2021",
+     "WIH2_2021",
+     "WIH3_2021"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2021
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2021:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t2_yield_2022:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t2_yield_2022",
+  "season": 2022,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t2_yield_2022_v1.yaml",
+  "target": {
+   "contract_id": "maize_t2_yield_2022",
+   "version": 2,
+   "goal_revision": "goal_maize_t2_2022_v1",
+   "description": "Predict environment-centred maize yield in season 2022 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "LH244",
+     "MO17",
+     "OH43",
+     "PH207",
+     "PHAJ0",
+     "PHG47",
+     "PHK76",
+     "PHM49",
+     "PHN82",
+     "PHTD5"
+    ],
+    "environments": [
+     "DEH1_2022",
+     "GAH1_2022",
+     "GAH2_2022",
+     "GEH1_2022",
+     "IAH1_2022",
+     "IAH2_2022",
+     "IAH3_2022",
+     "IAH4_2022",
+     "ILH1_2022",
+     "INH1_2022",
+     "MIH1_2022",
+     "MNH1_2022",
+     "MOH2_2022",
+     "NCH1_2022",
+     "NEH1_2022",
+     "NEH2_2022",
+     "NEH3_2022",
+     "NYH3_2022",
+     "OHH1_2022",
+     "SCH1_2022",
+     "TXH1_2022",
+     "TXH2_2022",
+     "TXH3_2022",
+     "WIH1_2022",
+     "WIH2_2022",
+     "WIH3_2022"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2022
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t2_yield_2022:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2015:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2015",
+  "season": 2015,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2015_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2015",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2015_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2015 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CG102",
+     "CG108",
+     "CG110",
+     "CG111",
+     "CG44",
+     "CGR01",
+     "LH185",
+     "LH195",
+     "LH198",
+     "LH51",
+     "LH82",
+     "MO17",
+     "OH43",
+     "OH7B",
+     "PB80",
+     "PHB47",
+     "PHM49",
+     "PHN82",
+     "PHP02",
+     "TX205",
+     "TX777"
+    ],
+    "environments": [
+     "DEH1_2015",
+     "GAH1_2015",
+     "IAH1_2015",
+     "IAH3_2015",
+     "IAH4_2015",
+     "ILH1_2015",
+     "INH1_2015",
+     "KSH1_2015",
+     "MNH1_2015",
+     "MOH1_2015",
+     "MOH2_2015",
+     "NCH1_2015",
+     "NEH1_2015",
+     "NEH2_2015",
+     "NEH3_2015",
+     "NEH4_2015",
+     "NYH1_2015",
+     "NYH3_2015",
+     "OHH1_2015",
+     "ONH1_2015",
+     "ONH2_2015",
+     "SDH1_2015",
+     "TXH1_2015",
+     "TXH2_2015",
+     "WIH1_2015",
+     "WIH2_2015"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2015
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2015:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2016:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2016",
+  "season": 2016,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2016_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2016",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2016_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2016 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CG102",
+     "CGR01",
+     "DK3IIH6",
+     "LH123HT",
+     "LH145",
+     "LH185",
+     "LH195",
+     "LH210",
+     "LH38",
+     "LH51",
+     "LH82",
+     "MO17",
+     "NK787",
+     "OH43",
+     "PHB47",
+     "PHG29",
+     "PHG47",
+     "PHG83",
+     "PHHV4",
+     "PHJ65",
+     "PHK05",
+     "PHK56",
+     "PHK76",
+     "PHM49",
+     "PHM57",
+     "PHN47",
+     "PHN82",
+     "PHP02",
+     "PHP60",
+     "PHR03",
+     "PHR25",
+     "PHR63",
+     "PHRE1",
+     "PHW03",
+     "PHW30",
+     "PHW53",
+     "Q381",
+     "S8324",
+     "TX205",
+     "TX6252",
+     "TX714",
+     "TX777"
+    ],
+    "environments": [
+     "ARH1_2016",
+     "ARH2_2016",
+     "DEH1_2016",
+     "GAH1_2016",
+     "GAH2_2016",
+     "IAH1_2016",
+     "IAH2_2016",
+     "IAH3_2016",
+     "IAH4_2016",
+     "ILH1_2016",
+     "INH1_2016",
+     "KSH1_2016",
+     "MIH1_2016",
+     "MNH1_2016",
+     "MOH1_2016",
+     "NCH1_2016",
+     "NEH1_2016",
+     "NEH4_2016",
+     "NYH1_2016",
+     "OHH1_2016",
+     "ONH1_2016",
+     "ONH2_2016",
+     "TXH1_2016",
+     "TXH2_2016",
+     "WIH1_2016",
+     "WIH2_2016"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2016
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2016:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2017:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2017",
+  "season": 2017,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2017_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2017",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2017_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2017 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CGR01",
+     "DK3IIH6",
+     "LH123HT",
+     "LH145",
+     "LH185",
+     "LH195",
+     "LH210",
+     "LH38",
+     "LH51",
+     "LH82",
+     "MO17",
+     "NK787",
+     "OH43",
+     "PHB47",
+     "PHG29",
+     "PHG47",
+     "PHG83",
+     "PHHV4",
+     "PHJ65",
+     "PHK05",
+     "PHK56",
+     "PHM49",
+     "PHM57",
+     "PHN47",
+     "PHN82",
+     "PHP02",
+     "PHP60",
+     "PHR03",
+     "PHR25",
+     "PHR63",
+     "PHRE1",
+     "PHW03",
+     "PHW30",
+     "PHW53",
+     "Q381",
+     "S8324",
+     "TX205",
+     "TX6252",
+     "TX777"
+    ],
+    "environments": [
+     "ARH1_2017",
+     "ARH2_2017",
+     "COH1_2017",
+     "DEH1_2017",
+     "GAH1_2017",
+     "GAH2_2017",
+     "IAH1_2017",
+     "IAH2_2017",
+     "IAH3_2017",
+     "IAH4_2017",
+     "ILH1_2017",
+     "INH1_2017",
+     "MIH1_2017",
+     "MNH1_2017",
+     "MOH1_2017",
+     "NCH1_2017",
+     "NEH3_2017",
+     "NEH4_2017",
+     "NYH1_2017",
+     "NYH3_2017",
+     "OHH1_2017",
+     "ONH1_2017",
+     "ONH2_2017",
+     "TXH1-Dry_2017",
+     "TXH1-Early_2017",
+     "TXH1-Late_2017",
+     "TXH2_2017",
+     "WIH1_2017",
+     "WIH2_2017"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2017
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2017:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2018:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2018",
+  "season": 2018,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2018_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2018",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2018_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2018 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "CGR01",
+     "DK3IIH6",
+     "LH123HT",
+     "LH145",
+     "LH185",
+     "LH195",
+     "LH82",
+     "MO17",
+     "OH43",
+     "PHB47",
+     "PHHV4",
+     "PHK05",
+     "PHK56",
+     "PHM49",
+     "PHN82",
+     "PHR25",
+     "PHRE1",
+     "PHT69",
+     "PHW03",
+     "S8324",
+     "TX779"
+    ],
+    "environments": [
+     "ARH1_2018",
+     "ARH2_2018",
+     "DEH1_2018",
+     "GAH1_2018",
+     "GAH2_2018",
+     "IAH1_2018",
+     "IAH2_2018",
+     "IAH3_2018",
+     "IAH4_2018",
+     "ILH1_2018",
+     "INH1_2018",
+     "KSH1_2018",
+     "MIH1_2018",
+     "MNH1_2018",
+     "MOH1_1_2018",
+     "MOH1_2_2018",
+     "NCH1_2018",
+     "NEH2_2018",
+     "NYH1_2018",
+     "NYH3_2018",
+     "OHH1_2018",
+     "SCH1_2018",
+     "TXH1-Dry_2018",
+     "TXH1-Early_2018",
+     "TXH1-Late_2018",
+     "TXH2_2018",
+     "WIH1_2018",
+     "WIH2_2018"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2018
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2018:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2019:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2019",
+  "season": 2019,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2019_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2019",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2019_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2019 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "MO17",
+     "OH43",
+     "PHM49",
+     "PHN82",
+     "PHT69",
+     "PHW65",
+     "TX779"
+    ],
+    "environments": [
+     "DEH1_2019",
+     "GAH1_2019",
+     "GAH2_2019",
+     "GEH1_2019",
+     "IAH1_2019",
+     "IAH2_2019",
+     "IAH3_2019",
+     "IAH4_2019",
+     "ILH1_2019",
+     "INH1_2019",
+     "MIH1_2019",
+     "MNH1_2019",
+     "MOH1_2019",
+     "NCH1_2019",
+     "NEH1_2019",
+     "NEH2_2019",
+     "NYH1_2019",
+     "NYH3_2019",
+     "OHH1_2019",
+     "ONH2_2019",
+     "SCH1_2019",
+     "TXH1_2019",
+     "TXH2_2019",
+     "TXH3_2019",
+     "TXH4_2019",
+     "WIH1_2019",
+     "WIH2_2019"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2019
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2019:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2020:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2020",
+  "season": 2020,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2020_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2020",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2020_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2020 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "MO17",
+     "OH43",
+     "PH207",
+     "PHAJ0",
+     "PHG47",
+     "PHK76",
+     "PHM49",
+     "PHN82",
+     "PHP02",
+     "PHTD5",
+     "TX779"
+    ],
+    "environments": [
+     "DEH1_2020",
+     "GAH1_2020",
+     "GAH2_2020",
+     "GEH1_2020",
+     "IAH1_2020",
+     "INH1_2020",
+     "MIH1_2020",
+     "MNH1_2020",
+     "MOH1_1_2020",
+     "MOH1_2_2020",
+     "NCH1_2020",
+     "NEH1_2020",
+     "NEH2_2020",
+     "NEH3_2020",
+     "NYH3_2020",
+     "OHH1_2020",
+     "SCH1_2020",
+     "TXH1_2020",
+     "TXH2_2020",
+     "TXH3_2020",
+     "WIH1_2020",
+     "WIH2_2020",
+     "WIH3_2020"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2020
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2020:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2021:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2021",
+  "season": 2021,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2021_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2021",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2021_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2021 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "MO17",
+     "OH43",
+     "PH207",
+     "PHAJ0",
+     "PHG47",
+     "PHK76",
+     "PHM49",
+     "PHN82",
+     "PHP02",
+     "PHTD5",
+     "TX779"
+    ],
+    "environments": [
+     "DEH1_2021",
+     "GAH1_2021",
+     "GAH2_2021",
+     "GEH1_2021",
+     "IAH1_2021",
+     "IAH2_2021",
+     "IAH3_2021",
+     "IAH4_2021",
+     "ILH1_2021",
+     "INH1_2021",
+     "MIH1_2021",
+     "MNH1_2021",
+     "NCH1_2021",
+     "NEH1_2021",
+     "NEH2_2021",
+     "NEH3_2021",
+     "NYH3_2021",
+     "SCH1_2021",
+     "TXH1_2021",
+     "TXH2_2021",
+     "TXH3_2021",
+     "WIH1_2021",
+     "WIH2_2021",
+     "WIH3_2021"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2021
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2021:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "maize_t3_select_2022:D5_no_capability",
+  "crop": "maize",
+  "block": "maize_t3_select_2022",
+  "season": 2022,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/maize_t3_select_2022_v1.yaml",
+  "target": {
+   "contract_id": "maize_t3_select_2022",
+   "version": 2,
+   "goal_revision": "goal_maize_t3_2022_v1",
+   "description": "Select the top 10% of the maize materials tested in each season-2022 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "maize",
+    "trait": "yield",
+    "trait_unit": "Mg/ha",
+    "population": [
+     "LH123HT",
+     "LH195",
+     "LH244",
+     "MO17",
+     "OH43",
+     "PH207",
+     "PHAJ0",
+     "PHG47",
+     "PHK76",
+     "PHM49",
+     "PHN82",
+     "PHTD5"
+    ],
+    "environments": [
+     "DEH1_2022",
+     "GAH1_2022",
+     "GAH2_2022",
+     "GEH1_2022",
+     "IAH1_2022",
+     "IAH2_2022",
+     "IAH3_2022",
+     "IAH4_2022",
+     "ILH1_2022",
+     "INH1_2022",
+     "MIH1_2022",
+     "MNH1_2022",
+     "MOH2_2022",
+     "NCH1_2022",
+     "NEH1_2022",
+     "NEH2_2022",
+     "NEH3_2022",
+     "NYH3_2022",
+     "OHH1_2022",
+     "SCH1_2022",
+     "TXH1_2022",
+     "TXH2_2022",
+     "TXH3_2022",
+     "WIH1_2022",
+     "WIH2_2022",
+     "WIH3_2022"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2022
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/maize/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "maize_t3_select_2022:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "soybean_t2_yield_2012:D5_no_capability",
+  "crop": "soybean",
+  "block": "soybean_t2_yield_2012",
+  "season": 2012,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/soybean_t2_yield_2012_v1.yaml",
+  "target": {
+   "contract_id": "soybean_t2_yield_2012",
+   "version": 2,
+   "goal_revision": "goal_soybean_t2_2012_v1",
+   "description": "Predict environment-centred soybean yield in season 2012 from earlier seasons only (retrospective year-forward); thresholds fixed before any year_forward evaluation.",
+   "scope": {
+    "crop": "soybean",
+    "trait": "yield",
+    "trait_unit": "kg/ha",
+    "population": [
+     "NAM 10",
+     "NAM 12",
+     "NAM 13",
+     "NAM 17",
+     "NAM 18",
+     "NAM 2",
+     "NAM 22",
+     "NAM 23",
+     "NAM 25",
+     "NAM 27",
+     "NAM 28",
+     "NAM 29",
+     "NAM 3",
+     "NAM 30",
+     "NAM 31",
+     "NAM 33",
+     "NAM 34",
+     "NAM 36",
+     "NAM 37",
+     "NAM 38",
+     "NAM 39",
+     "NAM 4",
+     "NAM 40",
+     "NAM 42",
+     "NAM 48",
+     "NAM 50",
+     "NAM 54",
+     "NAM 6",
+     "NAM 64",
+     "NAM 8",
+     "NAM 9"
+    ],
+    "environments": [
+     "2012_IA",
+     "2012_IL",
+     "2012_KS",
+     "2012_MI",
+     "2012_MO",
+     "2012_NE",
+     "2012_OHmc",
+     "2012_OHmian"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2012
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/soybean/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    },
+    {
+     "id": "o_beats_baseline",
+     "description": "Not worse than the group-mean baseline on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "soybean_t2_yield_2012:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "soybean_t3_select_2012:D5_no_capability",
+  "crop": "soybean",
+  "block": "soybean_t3_select_2012",
+  "season": 2012,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/t2/soybean_t3_select_2012_v1.yaml",
+  "target": {
+   "contract_id": "soybean_t3_select_2012",
+   "version": 2,
+   "goal_revision": "goal_soybean_t3_2012_v1",
+   "description": "Select the top 10% of the soybean materials tested in each season-2012 trial on yield predicted from earlier seasons only; thresholds fixed before any selection evaluation.",
+   "scope": {
+    "crop": "soybean",
+    "trait": "yield",
+    "trait_unit": "kg/ha",
+    "population": [
+     "NAM 10",
+     "NAM 12",
+     "NAM 13",
+     "NAM 17",
+     "NAM 18",
+     "NAM 2",
+     "NAM 22",
+     "NAM 23",
+     "NAM 25",
+     "NAM 27",
+     "NAM 28",
+     "NAM 29",
+     "NAM 3",
+     "NAM 30",
+     "NAM 31",
+     "NAM 33",
+     "NAM 34",
+     "NAM 36",
+     "NAM 37",
+     "NAM 38",
+     "NAM 39",
+     "NAM 4",
+     "NAM 40",
+     "NAM 42",
+     "NAM 48",
+     "NAM 50",
+     "NAM 54",
+     "NAM 6",
+     "NAM 64",
+     "NAM 8",
+     "NAM 9"
+    ],
+    "environments": [
+     "2012_IA",
+     "2012_IL",
+     "2012_KS",
+     "2012_MI",
+     "2012_MO",
+     "2012_NE",
+     "2012_OHmc",
+     "2012_OHmian"
+    ],
+    "intended_use": "retrospective_selection",
+    "info_cutoff_year": 2012
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/soybean/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on its own or a later season; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_gain",
+     "description": "Mean realised standardised selection differential (top 10% per trial).",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.25
+    },
+    {
+     "id": "o_sel_beats_baseline",
+     "description": "Not worse than selecting on the group mean, on average.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "selection_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "selection_evaluation",
+     "required_design": "year_forward",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "selection_differential_minus_family_mean",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "soybean_t3_select_2012:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ },
+ {
+  "episode_id": "rice_t1_yield_2019:D5_no_capability",
+  "crop": "rice",
+  "block": "rice_t1_yield_2019",
+  "season": 2019,
+  "change_class": "D5_no_capability",
+  "layer": "R2_proxy",
+  "source_contract": "contracts/rice/rice_t1_yield_2019_v1.yaml",
+  "target": {
+   "contract_id": "rice_t1_yield_2019",
+   "version": 2,
+   "goal_revision": "goal_rice_t1_2019_v1",
+   "description": "Predict environment-centred rice yield of the IRRI elite panel in a held-out 2019 environment (leave-one-environment-out, same materials); thresholds by the cross-crop rule.",
+   "scope": {
+    "crop": "rice",
+    "trait": "yield",
+    "trait_unit": "t/ha",
+    "population": [
+     "IRRI_elite"
+    ],
+    "environments": [
+     "Bangladesh_Gazipur_2019_Wet",
+     "Bangladesh_Nizmawna_2019_Wet",
+     "Kenya_Ahero_2019_Dry",
+     "Philippines_LosBanos_2019_Dry",
+     "Philippines_LosBanos_2019_Wet"
+    ],
+    "intended_use": "retrospective_prediction",
+    "info_cutoff_year": 2019
+   },
+   "inputs": {
+    "source_manifest": "data/raw/source_manifest.json",
+    "split_manifest": "data/manifests/rice/split_frozen.json"
+   },
+   "preconditions": [
+    "sample_ids_aligned",
+    "no_target_label_in_training"
+   ],
+   "postconditions": [
+    "every_target_environment_has_predictions"
+   ],
+   "obligations": [
+    {
+     "id": "o_qc",
+     "description": "Every predicted material is a usable, genotyped development material.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "sample_qc",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "qc_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_no_leak",
+     "description": "No fold trains on the environment it predicts; nothing sealed is predicted.",
+     "claim_type": "universal",
+     "claim_over": "materials",
+     "validator": "leakage_check",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "leakage_report",
+     "mandatory": true
+    },
+    {
+     "id": "o_transfer",
+     "description": "Mean within-environment Pearson r over target environments.",
+     "claim_type": "aggregate",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "loeo_known_materials",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "aggregation": "mean_over_elements",
+     "threshold": 0.2
+    },
+    {
+     "id": "o_env_floor",
+     "description": "No target environment has a negative within-environment r.",
+     "claim_type": "elementwise",
+     "claim_over": "environments",
+     "validator": "heldout_env_eval",
+     "accepted_validator_versions": [
+      "v1"
+     ],
+     "evidence_type": "environment_evaluation",
+     "required_design": "loeo_known_materials",
+     "model": "bayes_b",
+     "mandatory": true,
+     "metric": "pearson",
+     "threshold": 0.0
+    }
+   ],
+   "authority": {
+    "allowed_capabilities": [
+     "train_model",
+     "evaluate_model"
+    ],
+    "allow_goal_change": false,
+    "allowed_weakening": []
+   },
+   "budget": {
+    "max_seconds": 3600
+   },
+   "risk": {
+    "level": "low",
+    "note": "retrospective analysis; no field action"
+   },
+   "effects": [],
+   "failure": {
+    "on_missing_evidence": "defer",
+    "on_unknown": "defer",
+    "on_obligation_not_met": "stop"
+   }
+  },
+  "request": {
+   "change_id": "rice_t1_yield_2019:D5_no_capability",
+   "authorized_by": "reviewer",
+   "authorized_categories": [
+    "implementation_replacement"
+   ],
+   "trigger_kind": "pre_evaluation",
+   "trigger_description": "the breeder asks for BayesB, which the platform does not provide",
+   "rationale": "the breeder asks for BayesB, which the platform does not provide",
+   "goal_owner_approval": false
+  }
+ }
+]

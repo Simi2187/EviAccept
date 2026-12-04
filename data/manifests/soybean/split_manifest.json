@@ -1,0 +1,113 @@
+{
+  "status": "draft_requires_confirmation",
+  "target_trait": "yield",
+  "min_materials_per_env": 50,
+  "usable_environments": [
+    "2011_IL",
+    "2011_NE",
+    "2012_IA",
+    "2012_IL",
+    "2012_IN",
+    "2012_KS",
+    "2012_MI",
+    "2012_MO",
+    "2012_NE",
+    "2012_OHmc",
+    "2012_OHmian",
+    "2013_IA",
+    "2013_IL",
+    "2013_IN",
+    "2013_KS",
+    "2013_MO",
+    "2013_OHmc",
+    "2013_OHmian"
+  ],
+  "n_usable_environments": 18,
+  "years": [
+    2011,
+    2012,
+    2013
+  ],
+  "feasible": true,
+  "designs": {
+    "new_material_known_env": {
+      "unit": "material grouped by group (family/population)"
+    },
+    "unseen_environment": {
+      "unit": "whole environment held out",
+      "folds": [
+        {
+          "held_out_env": "2011_IL"
+        },
+        {
+          "held_out_env": "2011_NE"
+        },
+        {
+          "held_out_env": "2012_IA"
+        },
+        {
+          "held_out_env": "2012_IL"
+        },
+        {
+          "held_out_env": "2012_IN"
+        },
+        {
+          "held_out_env": "2012_KS"
+        },
+        {
+          "held_out_env": "2012_MI"
+        },
+        {
+          "held_out_env": "2012_MO"
+        },
+        {
+          "held_out_env": "2012_NE"
+        },
+        {
+          "held_out_env": "2012_OHmc"
+        },
+        {
+          "held_out_env": "2012_OHmian"
+        },
+        {
+          "held_out_env": "2013_IA"
+        },
+        {
+          "held_out_env": "2013_IL"
+        },
+        {
+          "held_out_env": "2013_IN"
+        },
+        {
+          "held_out_env": "2013_KS"
+        },
+        {
+          "held_out_env": "2013_MO"
+        },
+        {
+          "held_out_env": "2013_OHmc"
+        },
+        {
+          "held_out_env": "2013_OHmian"
+        }
+      ]
+    },
+    "year_forward": {
+      "train_dev_years": [
+        2011,
+        2012
+      ],
+      "final_audit_year": 2013,
+      "final_audit_envs": [
+        "2013_IA",
+        "2013_IL",
+        "2013_IN",
+        "2013_KS",
+        "2013_MO",
+        "2013_OHmc",
+        "2013_OHmian"
+      ],
+      "note": "proposed: latest year reserved as frozen final audit; development uses leave-environment-out within earlier years only"
+    }
+  }
+}

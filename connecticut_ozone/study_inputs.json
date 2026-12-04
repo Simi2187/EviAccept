@@ -1,0 +1,35 @@
+{
+  "scope_year": 2023,
+  "rank": 4,
+  "published_prefix_length": 10,
+  "sites": {
+    "Cornwall": {
+      "site_id": "09-005-0005", "prior_year_fourths": [68,70],
+      "published_top_ten": [["04-14",82],["07-01",79],["06-30",78],["06-01",76],["04-13",67],["07-26",67],["05-12",65],["06-11",65],["04-12",62],["07-13",62]],
+      "requested": ["07-01"], "concurred": ["07-01"],
+      "published_before": [76,71], "published_requested": [67,68], "published_concurred_design": 68
+    },
+    "East Hartford": {
+      "site_id": "09-003-1003", "prior_year_fourths": [66,74],
+      "published_top_ten": [["04-14",84],["07-01",82],["06-30",73],["06-01",73],["05-28",70],["07-06",69],["06-02",69],["04-13",67],["07-12",64],["07-26",64]],
+      "requested": ["07-01"], "concurred": ["07-01"],
+      "published_before": [73,71], "published_requested": [70,70], "published_concurred_design": 70
+    },
+    "Groton": {
+      "site_id": "09-011-0124", "prior_year_fourths": [75,71],
+      "published_top_ten": [["07-12",81],["07-01",76],["04-13",76],["04-14",73],["07-29",71],["06-30",70],["05-12",70],["07-28",69],["09-07",64],["07-06",62]],
+      "requested": ["04-13","04-14","06-30","07-01","07-12"], "concurred": ["06-30","07-01"],
+      "published_before": [73,73], "published_requested": [64,70], "published_concurred_design": 72
+    },
+    "Stafford": {
+      "site_id": "09-013-1001", "prior_year_fourths": [67,68],
+      "published_top_ten": [["04-14",88],["07-01",76],["04-13",71],["05-28",70],["06-30",68],["06-01",65],["05-12",64],["06-12",63],["09-02",62],["04-04",61]],
+      "requested": [], "concurred": [], "published_before": [70,68], "published_requested": null, "published_concurred_design": 68
+    },
+    "Abington": {
+      "site_id": "09-015-9991", "prior_year_fourths": [68,64],
+      "published_top_ten": [["04-14",74],["07-01",71],["04-13",69],["05-12",63],["05-16",63],["05-28",62],["06-01",61],["06-12",61],["07-13",59],["04-12",58]],
+      "requested": [], "concurred": [], "published_before": [63,65], "published_requested": null, "published_concurred_design": 65
+    }
+  }
+}

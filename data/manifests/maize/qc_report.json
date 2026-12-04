@@ -1,0 +1,28 @@
+{
+  "crop": "maize",
+  "generated": "2026-10-05",
+  "phenotype_records": 173960,
+  "environments": 272,
+  "materials_total": 5205,
+  "materials_usable": 4875,
+  "materials_excluded_by_reason": {
+    "no genotype record under this identifier": 265,
+    "identifier appears in more than one group (check or parent); not merged automatically": 63,
+    "no observed trait value": 2
+  },
+  "replicated_env_material_trait": 229058,
+  "unit_checks": [],
+  "genotype": {
+    "file": "Training_data/5_Genotype_Data_All_2014_2025_Hybrids.vcf",
+    "markers": 2425,
+    "samples": 5899,
+    "missing_rate_overall": 0.03216047451691096,
+    "samples_missing_rate_gt_0.5": 0,
+    "markers_missing_rate_gt_0.5": 29
+  },
+  "notes": [
+    "Group is the tester parent (Hybrid_Parent2); hybrids sharing a tester are evaluated as one group.",
+    "Genotypes read from the VCF; GT 0/0, 0/1 (or 1/0), 1/1 coded 0, 1, 2; ./. missing.",
+    "The numerical genotype text file of the release could not be downloaded; it carries the same data."
+  ]
+}

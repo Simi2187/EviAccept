@@ -1,0 +1,72 @@
+{
+  "status": "draft_requires_confirmation",
+  "target_trait": "yield",
+  "min_materials_per_env": 50,
+  "usable_environments": [
+    "Bangladesh_Gazipur_2019_Wet",
+    "Bangladesh_Nizmawna_2019_Wet",
+    "Kenya_Ahero_2019_Dry",
+    "Philippines_LosBanos_2019_Dry",
+    "Philippines_LosBanos_2019_Wet",
+    "Kenya_Mwea_2020_Wet",
+    "Mozambique_Chokwe_2020_Wet",
+    "Mozambique_Maputo_2020_Wet",
+    "Tanzania_Dakawa_2020_Wet"
+  ],
+  "n_usable_environments": 9,
+  "years": [
+    2019,
+    2020
+  ],
+  "feasible": true,
+  "designs": {
+    "new_material_known_env": {
+      "unit": "material grouped by group (family/population)"
+    },
+    "unseen_environment": {
+      "unit": "whole environment held out",
+      "folds": [
+        {
+          "held_out_env": "Bangladesh_Gazipur_2019_Wet"
+        },
+        {
+          "held_out_env": "Bangladesh_Nizmawna_2019_Wet"
+        },
+        {
+          "held_out_env": "Kenya_Ahero_2019_Dry"
+        },
+        {
+          "held_out_env": "Philippines_LosBanos_2019_Dry"
+        },
+        {
+          "held_out_env": "Philippines_LosBanos_2019_Wet"
+        },
+        {
+          "held_out_env": "Kenya_Mwea_2020_Wet"
+        },
+        {
+          "held_out_env": "Mozambique_Chokwe_2020_Wet"
+        },
+        {
+          "held_out_env": "Mozambique_Maputo_2020_Wet"
+        },
+        {
+          "held_out_env": "Tanzania_Dakawa_2020_Wet"
+        }
+      ]
+    },
+    "year_forward": {
+      "train_dev_years": [
+        2019
+      ],
+      "final_audit_year": 2020,
+      "final_audit_envs": [
+        "Kenya_Mwea_2020_Wet",
+        "Mozambique_Chokwe_2020_Wet",
+        "Mozambique_Maputo_2020_Wet",
+        "Tanzania_Dakawa_2020_Wet"
+      ],
+      "note": "proposed: latest year reserved as frozen final audit; development uses leave-environment-out within earlier years only"
+    }
+  }
+}
